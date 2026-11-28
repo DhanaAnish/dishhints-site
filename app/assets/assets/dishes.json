@@ -1229,7 +1229,7 @@
     "chutney"
    ],
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 320,
     "carbs_g": 48,
@@ -1298,7 +1298,7 @@
     "chutney"
    ],
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 300,
     "carbs_g": 45,
@@ -1332,7 +1332,7 @@
     "chutney"
    ],
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 290,
     "carbs_g": 47,
@@ -1361,7 +1361,7 @@
    "time": 20,
    "cuisine": "north",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 270,
     "carbs_g": 45,
@@ -1635,7 +1635,7 @@
    "time": 30,
    "cuisine": "continental",
    "diet": "veg",
-   "serving": "1 bowl",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 90,
     "carbs_g": 14,
@@ -1662,7 +1662,7 @@
    "time": 25,
    "cuisine": "continental",
    "diet": "veg",
-   "serving": "1 bowl",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 80,
     "carbs_g": 12,
@@ -1698,7 +1698,7 @@
    "time": 30,
    "cuisine": "continental",
    "diet": "veg",
-   "serving": "1 bowl",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 85,
     "carbs_g": 12,
@@ -1938,7 +1938,7 @@
     "chutney"
    ],
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "8 pieces",
    "nutrition": {
     "kcal": 300,
     "carbs_g": 30,
@@ -2133,7 +2133,7 @@
    "time": 10,
    "cuisine": "south",
    "diet": "veg",
-   "serving": "1 bowl",
+   "serving": "2 cups",
    "nutrition": {
     "kcal": 180,
     "carbs_g": 30,
@@ -2165,7 +2165,7 @@
    "time": 10,
    "cuisine": "south",
    "diet": "veg",
-   "serving": "1 bowl",
+   "serving": "1 cup",
    "nutrition": {
     "kcal": 120,
     "carbs_g": 14,
@@ -2579,7 +2579,7 @@
    "time": 35,
    "diet": "nonveg",
    "cuisine": "south",
-   "serving": "1 serving",
+   "serving": "3/4 cup",
    "nutrition": {
     "kcal": 280,
     "carbs_g": 5,
@@ -2619,7 +2619,7 @@
    "time": 75,
    "diet": "nonveg",
    "cuisine": "south",
-   "serving": "1 plate",
+   "serving": "2 cups",
    "nutrition": {
     "kcal": 520,
     "carbs_g": 62,
@@ -3093,7 +3093,7 @@
    "time": 15,
    "diet": "veg",
    "cuisine": "south",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 260,
     "carbs_g": 38,
@@ -3124,7 +3124,7 @@
    "time": 10,
    "diet": "veg",
    "cuisine": "south",
-   "serving": "1 bowl",
+   "serving": "1 cup",
    "nutrition": {
     "kcal": 230,
     "carbs_g": 38,
@@ -3567,7 +3567,7 @@
    ],
    "time": 35,
    "diet": "nonveg",
-   "serving": "1 serving",
+   "serving": "8 pieces",
    "nutrition": {
     "kcal": 330,
     "carbs_g": 12,
@@ -4968,7 +4968,7 @@
    "time": 50,
    "diet": "nonveg",
    "cuisine": "chettinad",
-   "serving": "1 serving",
+   "serving": "3/4 cup",
    "nutrition": {
     "kcal": 350,
     "carbs_g": 6,
@@ -5060,7 +5060,7 @@
    ],
    "time": 20,
    "diet": "nonveg",
-   "serving": "1 serving",
+   "serving": "3/4 cup",
    "nutrition": {
     "kcal": 220,
     "carbs_g": 5,
@@ -5250,7 +5250,7 @@
    ],
    "time": 30,
    "diet": "nonveg",
-   "serving": "1 serving",
+   "serving": "3/4 cup",
    "nutrition": {
     "kcal": 280,
     "carbs_g": 5,
@@ -5534,7 +5534,7 @@
    "time": 30,
    "diet": "veg",
    "cuisine": "indo_chinese",
-   "serving": "1 plate",
+   "serving": "2 cups",
    "nutrition": {
     "kcal": 420,
     "carbs_g": 65,
@@ -5577,7 +5577,7 @@
    "time": 35,
    "diet": "nonveg",
    "cuisine": "indo_chinese",
-   "serving": "1 plate",
+   "serving": "2 cups",
    "nutrition": {
     "kcal": 480,
     "carbs_g": 58,
@@ -6358,7 +6358,7 @@
    ],
    "cuisine": "south",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 290,
     "carbs_g": 50,
@@ -6394,7 +6394,7 @@
    ],
    "cuisine": "south",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 260,
     "carbs_g": 38,
@@ -6461,7 +6461,7 @@
    ],
    "cuisine": "south",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 280,
     "carbs_g": 46,
@@ -6757,7 +6757,7 @@
    "time": 40,
    "cuisine": "chettinad",
    "diet": "nonveg",
-   "serving": "1 serving",
+   "serving": "3/4 cup",
    "nutrition": {
     "kcal": 300,
     "carbs_g": 7,
@@ -7592,7 +7592,7 @@
    ],
    "cuisine": "karnataka",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 310,
     "carbs_g": 48,
@@ -8792,7 +8792,7 @@
    "time": 40,
    "cuisine": "north",
    "diet": "nonveg",
-   "serving": "1 serving",
+   "serving": "6 pieces",
    "nutrition": {
     "kcal": 280,
     "carbs_g": 5,
@@ -8821,7 +8821,7 @@
    "time": 30,
    "cuisine": "north",
    "diet": "nonveg",
-   "serving": "1 serving",
+   "serving": "4 pieces",
    "nutrition": {
     "kcal": 300,
     "carbs_g": 12,
@@ -9404,7 +9404,7 @@
    "wait": "Soak sabudana 4-6 hours first",
    "cuisine": "north",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 380,
     "carbs_g": 62,
@@ -9585,7 +9585,7 @@
    ],
    "cuisine": "north",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1 cup rajma + 1 cup rice",
    "nutrition": {
     "kcal": 480,
     "carbs_g": 80,
@@ -9612,7 +9612,7 @@
    "time": 10,
    "cuisine": "continental",
    "diet": "veg",
-   "serving": "1 bowl",
+   "serving": "1 cup",
    "nutrition": {
     "kcal": 240,
     "carbs_g": 34,
@@ -9644,7 +9644,7 @@
    "time": 35,
    "cuisine": "indo_chinese",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1 cup",
    "nutrition": {
     "kcal": 280,
     "carbs_g": 30,
@@ -9674,7 +9674,7 @@
    "time": 25,
    "cuisine": "indo_chinese",
    "diet": "veg",
-   "serving": "1 plate",
+   "serving": "1 cup",
    "nutrition": {
     "kcal": 340,
     "carbs_g": 14,
@@ -9708,7 +9708,7 @@
    "time": 35,
    "cuisine": "indo_chinese",
    "diet": "nonveg",
-   "serving": "1 plate",
+   "serving": "1 cup",
    "nutrition": {
     "kcal": 330,
     "carbs_g": 14,
@@ -9736,7 +9736,7 @@
    "time": 25,
    "cuisine": "indo_chinese",
    "diet": "veg",
-   "serving": "1 bowl",
+   "serving": "1.5 cups",
    "nutrition": {
     "kcal": 130,
     "carbs_g": 22,
