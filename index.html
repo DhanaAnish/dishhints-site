@@ -13,6 +13,11 @@
 <meta property="og:image" content="https://dishhints.com/app/icons/Icon-512.png">
 <meta property="og:url" content="https://dishhints.com/">
 <style>
+  @font-face { font-family: Nunito; font-weight: 400; font-display: swap; src: url('fonts/nunito-400.woff2') format('woff2'); }
+  @font-face { font-family: Nunito; font-weight: 600; font-display: swap; src: url('fonts/nunito-600.woff2') format('woff2'); }
+  @font-face { font-family: Nunito; font-weight: 700; font-display: swap; src: url('fonts/nunito-700.woff2') format('woff2'); }
+  @font-face { font-family: Nunito; font-weight: 800; font-display: swap; src: url('fonts/nunito-800.woff2') format('woff2'); }
+  @font-face { font-family: Nunito; font-weight: 900; font-display: swap; src: url('fonts/nunito-900.woff2') format('woff2'); }
   :root {
     --chilli:#D93A22; --chilli-dark:#B32D18; --tint:#FDECE8;
     --ink:#2A2A2A; --grey:#6B6B6B; --line:#E6E6E6; --soft:#F7F7F7; --bg:#FFFFFF;
@@ -20,14 +25,14 @@
   * { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
   body { margin:0; background:var(--bg); color:var(--ink);
-         font:17px/1.6 Roboto,"Segoe UI",system-ui,-apple-system,sans-serif; }
+         font:500 17px/1.6 Nunito,"Segoe UI",system-ui,-apple-system,sans-serif; }
   a { color:var(--chilli-dark); }
   a:focus-visible, .btn:focus-visible { outline:3px solid var(--ink); outline-offset:3px; border-radius:12px; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
 
   header { border-bottom:1px solid var(--line); }
   header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
-  .mark { font-weight:800; font-size:24px; letter-spacing:-0.3px; color:var(--ink); text-decoration:none; }
+  .mark { font-weight:900; font-size:24px; letter-spacing:-0.3px; color:var(--ink); text-decoration:none; }
   .i { position:relative; }
   .i::after { content:""; position:absolute; left:50%; top:0.1em; width:0.2em; height:0.2em;
               transform:translateX(-50%); border-radius:50%; background:var(--chilli); }
@@ -35,12 +40,12 @@
   nav a:hover { color:var(--chilli-dark); }
 
   .hero { padding-top:64px; padding-bottom:48px; display:grid; gap:40px; align-items:center; }
-  .hero h1 { font-size:clamp(34px,6vw,56px); line-height:1.08; letter-spacing:-1px; margin:0 0 16px; }
+  .hero h1 { font-weight:900; font-size:clamp(34px,6vw,56px); line-height:1.08; letter-spacing:-1px; margin:0 0 16px; }
   .hero h1 em { font-style:normal; color:var(--chilli); }
   .hero p.lead { font-size:clamp(18px,2.2vw,21px); color:var(--grey); margin:0 0 28px; max-width:34em; }
   .ctas { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
   .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 26px;
-         border-radius:14px; font-weight:600; font-size:17px; text-decoration:none; }
+         border-radius:14px; font-weight:800; font-size:17px; text-decoration:none; }
   .btn.primary { background:var(--chilli); color:#fff; }
   .btn.primary:hover { background:var(--chilli-dark); }
   .btn.ghost { border:1.5px solid var(--line); color:var(--ink); }
@@ -64,11 +69,11 @@
 
   section { padding:56px 0; }
   section.alt { background:var(--soft); }
-  h2 { font-size:clamp(26px,3.6vw,34px); letter-spacing:-0.5px; margin:0 0 10px; }
+  h2 { font-weight:900; font-size:clamp(26px,3.6vw,34px); letter-spacing:-0.5px; margin:0 0 10px; }
   .sub { color:var(--grey); margin:0 0 32px; max-width:40em; }
   .steps, .grid { display:grid; gap:18px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px; }
-  .card h3 { margin:6px 0 6px; font-size:18px; }
+  .card h3 { margin:6px 0 6px; font-size:19px; font-weight:800; }
   .card p { margin:0; color:var(--grey); font-size:15.5px; }
   .num { width:32px; height:32px; border-radius:50%; background:var(--tint); color:var(--chilli-dark);
          display:grid; place-items:center; font-weight:700; font-size:15px; }
