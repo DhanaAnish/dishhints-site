@@ -54,7 +54,11 @@
   "chilli_flakes",
   "maida",
   "noodles",
-  "soy_sauce"
+  "soy_sauce",
+  "ghee",
+  "ginger_garlic_paste",
+  "frozen_peas",
+  "grated_coconut"
  ],
  "dishes": [
   {
@@ -651,6 +655,9 @@
     "onion",
     "tomato",
     "jeera"
+   ],
+   "optional": [
+    "ghee"
    ],
    "time": 35,
    "cuisine": "north",
@@ -1376,6 +1383,9 @@
     "moong_dal",
     "pepper",
     "jeera"
+   ],
+   "optional": [
+    "ghee"
    ],
    "time": 30,
    "cuisine": "south",
@@ -2373,7 +2383,8 @@
    "optional": [
     "ginger",
     "garlic",
-    "coriander_leaves"
+    "coriander_leaves",
+    "ginger_garlic_paste"
    ],
    "time": 45,
    "goes_with": [
@@ -2520,7 +2531,8 @@
     "coconut",
     "coriander_leaves",
     "chicken_curry_cut",
-    "chicken_boneless"
+    "chicken_boneless",
+    "ginger_garlic_paste"
    ],
    "time": 40,
    "goes_with": [
@@ -2601,7 +2613,8 @@
     "coriander_leaves",
     "ginger",
     "garlic",
-    "chicken_curry_cut"
+    "chicken_curry_cut",
+    "ginger_garlic_paste"
    ],
    "time": 75,
    "diet": "nonveg",
@@ -4260,6 +4273,9 @@
     "moong_dal",
     "jaggery"
    ],
+   "optional": [
+    "ghee"
+   ],
    "time": 35,
    "occasional": true,
    "serving": "1 cup",
@@ -4648,7 +4664,8 @@
    "optional": [
     "butter",
     "onion",
-    "fresh_cream"
+    "fresh_cream",
+    "ginger_garlic_paste"
    ],
    "time": 40,
    "goes_with": [
@@ -6291,8 +6308,8 @@
    "name": "Medu vada",
    "role": "tiffin",
    "meals": [
-   "snack"
-  ],
+    "snack"
+   ],
    "requires_all": [
     "urad_dal"
    ],
@@ -9785,10 +9802,181 @@
     "sodium_mg": 450
    }
   },
-  {"id": "idli_vada", "name": "Idli + Medu vada", "role": "tiffin", "meals": ["bf"], "requires_all": ["batter", "urad_dal"], "optional": ["onion", "curry_leaves"], "time": 35, "wait": "Soak urad dal 3-4 hours first", "sides": ["sambar", "chutney"], "cuisine": "south", "diet": "veg", "serving": "2 idlis + 1 vada", "occasional": true, "nutrition": {"kcal": 240, "carbs_g": 38, "protein_g": 9, "fat_g": 6, "fibre_g": 3.5, "sodium_mg": 370}},
-  {"id": "pongal_vada", "name": "Ven pongal + Medu vada", "role": "one_pot", "meals": ["bf"], "requires_all": ["rice", "moong_dal", "pepper", "jeera", "urad_dal"], "time": 40, "wait": "Soak urad dal 3-4 hours first", "sides": ["sambar", "chutney"], "cuisine": "south", "diet": "veg", "serving": "1 cup + 1 vada", "occasional": true, "nutrition": {"kcal": 425, "carbs_g": 54, "protein_g": 14, "fat_g": 17, "fibre_g": 6, "sodium_mg": 580}},
-  {"id": "millet_pongal", "name": "Millet pongal (thinai pongal)", "role": "one_pot", "meals": ["bf", "dinner"], "requires_all": ["millet", "moong_dal", "pepper", "jeera"], "needs_have": ["millet"], "time": 30, "sides": ["sambar", "chutney"], "cuisine": "tamil", "diet": "veg", "serving": "1 cup", "nutrition": {"kcal": 310, "carbs_g": 42, "protein_g": 11, "fat_g": 11, "fibre_g": 6, "sodium_mg": 430}},
-  {"id": "rava_pongal", "name": "Rava pongal", "role": "one_pot", "meals": ["bf"], "requires_all": ["rava", "moong_dal", "pepper", "jeera"], "time": 25, "sides": ["sambar", "chutney"], "cuisine": "south", "diet": "veg", "serving": "1 cup", "nutrition": {"kcal": 320, "carbs_g": 44, "protein_g": 10, "fat_g": 11, "fibre_g": 3, "sodium_mg": 430}},
-  {"id": "oats_pongal", "name": "Oats pongal", "role": "one_pot", "meals": ["bf"], "requires_all": ["oats", "moong_dal", "pepper", "jeera"], "needs_have": ["oats"], "time": 20, "sides": ["sambar", "chutney"], "cuisine": "south", "diet": "veg", "serving": "1 cup", "nutrition": {"kcal": 290, "carbs_g": 38, "protein_g": 11, "fat_g": 10, "fibre_g": 6, "sodium_mg": 420}}
+  {
+   "id": "idli_vada",
+   "name": "Idli + Medu vada",
+   "role": "tiffin",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "batter",
+    "urad_dal"
+   ],
+   "optional": [
+    "onion",
+    "curry_leaves"
+   ],
+   "time": 35,
+   "wait": "Soak urad dal 3-4 hours first",
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "2 idlis + 1 vada",
+   "occasional": true,
+   "nutrition": {
+    "kcal": 240,
+    "carbs_g": 38,
+    "protein_g": 9,
+    "fat_g": 6,
+    "fibre_g": 3.5,
+    "sodium_mg": 370
+   }
+  },
+  {
+   "id": "pongal_vada",
+   "name": "Ven pongal + Medu vada",
+   "role": "one_pot",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "rice",
+    "moong_dal",
+    "pepper",
+    "jeera",
+    "urad_dal"
+   ],
+   "optional": [
+    "ghee"
+   ],
+   "time": 40,
+   "wait": "Soak urad dal 3-4 hours first",
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup + 1 vada",
+   "occasional": true,
+   "nutrition": {
+    "kcal": 425,
+    "carbs_g": 54,
+    "protein_g": 14,
+    "fat_g": 17,
+    "fibre_g": 6,
+    "sodium_mg": 580
+   }
+  },
+  {
+   "id": "millet_pongal",
+   "name": "Millet pongal (thinai pongal)",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "millet",
+    "moong_dal",
+    "pepper",
+    "jeera"
+   ],
+   "optional": [
+    "ghee"
+   ],
+   "needs_have": [
+    "millet"
+   ],
+   "time": 30,
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "cuisine": "tamil",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 310,
+    "carbs_g": 42,
+    "protein_g": 11,
+    "fat_g": 11,
+    "fibre_g": 6,
+    "sodium_mg": 430
+   }
+  },
+  {
+   "id": "rava_pongal",
+   "name": "Rava pongal",
+   "role": "one_pot",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "rava",
+    "moong_dal",
+    "pepper",
+    "jeera"
+   ],
+   "optional": [
+    "ghee"
+   ],
+   "time": 25,
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 44,
+    "protein_g": 10,
+    "fat_g": 11,
+    "fibre_g": 3,
+    "sodium_mg": 430
+   }
+  },
+  {
+   "id": "oats_pongal",
+   "name": "Oats pongal",
+   "role": "one_pot",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "oats",
+    "moong_dal",
+    "pepper",
+    "jeera"
+   ],
+   "optional": [
+    "ghee"
+   ],
+   "needs_have": [
+    "oats"
+   ],
+   "time": 20,
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 290,
+    "carbs_g": 38,
+    "protein_g": 11,
+    "fat_g": 10,
+    "fibre_g": 6,
+    "sodium_mg": 420
+   }
+  }
  ]
 }
