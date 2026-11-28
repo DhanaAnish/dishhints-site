@@ -1,0 +1,24 @@
+# Class list for the ingredient detector. One id per line.
+# Order MUST match the 'names' order in training/data.yaml.
+carrot
+beans
+tomato
+onion
+potato
+brinjal
+drumstick
+ladies_finger
+cabbage
+cauliflower
+beetroot
+pumpkin
+radish
+raw_banana
+chow_chow
+capsicum
+peas
+spinach
+cucumber
+egg
+lemon
+coconut

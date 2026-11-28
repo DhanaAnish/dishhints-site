@@ -1,0 +1,9790 @@
+{
+ "version": 4,
+ "notes": "Dish database v2. Fields: role (main|gravy|side|one_pot|soup|tiffin|accompaniment), meals (bf|lunch|snack|dinner), requires_all, requires_any [[group], min], optional, time (realistic minutes: prep + cook for one home cook), wait (soaking note), diet (veg|egg|nonveg), base (main: rice|roti), goes_with (gravy: rice and/or roti), sides (tiffin/one_pot: accompaniment types in order of preference), acc_type (accompaniment: chutney|sambar|podi|raita), cuisine. extras_vocab = items that are not assumed, so the app can ask 'have it?'. v3: background (cooks unattended, e.g. rice in the cooker), time_with {item: minutes} (faster when the item is available, e.g. leftover rice), replaces [ids] (a quicker version hides the slow one), serving + nutrition per serving {kcal, carbs_g, protein_g, fat_g, fibre_g, sodium_mg} - draft estimates in the style of IFCT 2017, to be checked by a dietitian before any health feature. needs_picked [items]: the dish's star ingredient must be picked by the user (fridge or pantry), even if it is normally assumed at home (inji chutney needs ginger ticked). occasional: true = festive/occasional dish, ranked lower so it isn't suggested often. Egg, chicken, fish and mutton are fridge picks only (never asked 'have it?'): a dish needing them appears only when the user picked them. v4 (22 Nov 2026, tools/add_dishes_v4.py): ~300 dishes, North + South Indian. cuisine: south|karnataka|andhra|kerala|chettinad count as South, north as North, continental|indo_chinese|indo_italian fit everyone - the user's 'Food you usually cook' setting ranks the other region lower. New pantry items (rajma, kala_chana, green_gram, masoor_dal, black_eyed_peas, horse_gram, soya_chunks, ragi_flour, broken_wheat, oats, sabudana) are needs_have: their dishes appear only once ticked, never as 'have it?'. watery: true = thin gravy (rasam, mor kuzhambu, kadhi) - ranked lower for a packed lunch box in the morning plan.",
+ "staples": [
+  "rice",
+  "toor_dal",
+  "oil",
+  "salt",
+  "mustard",
+  "curry_leaves",
+  "turmeric",
+  "chilli_powder",
+  "sambar_powder",
+  "tamarind",
+  "jeera",
+  "hing",
+  "urad_dal",
+  "chana_dal",
+  "pepper",
+  "green_chilli",
+  "ginger",
+  "garlic",
+  "atta"
+ ],
+ "extras_vocab": [
+  "coconut",
+  "curd",
+  "rava",
+  "poha",
+  "vermicelli",
+  "moong_dal",
+  "lemon",
+  "milk",
+  "garam_masala",
+  "coriander_leaves",
+  "bread",
+  "besan",
+  "chickpeas",
+  "pori",
+  "batter",
+  "idli_podi",
+  "pasta",
+  "pudina",
+  "peanut",
+  "cooked_rice",
+  "vathal",
+  "butter",
+  "cheese",
+  "rice_flour",
+  "jaggery",
+  "fresh_cream",
+  "oregano",
+  "chilli_flakes",
+  "maida",
+  "noodles",
+  "soy_sauce"
+ ],
+ "dishes": [
+  {
+   "id": "plain_rice",
+   "name": "Steamed rice",
+   "role": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "base": "rice",
+   "background": true,
+   "time_with": {
+    "cooked_rice": 5
+   },
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 205,
+    "carbs_g": 45,
+    "protein_g": 4,
+    "fat_g": 0.5,
+    "fibre_g": 0.6,
+    "sodium_mg": 5
+   }
+  },
+  {
+   "id": "chapati",
+   "name": "Chapati",
+   "role": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "atta"
+   ],
+   "time": 30,
+   "cuisine": "north",
+   "diet": "veg",
+   "base": "roti",
+   "serving": "2 chapatis",
+   "nutrition": {
+    "kcal": 240,
+    "carbs_g": 40,
+    "protein_g": 7,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 200
+   }
+  },
+  {
+   "id": "dosa_with_gravy",
+   "name": "Dosa",
+   "role": "main",
+   "meals": [
+    "dinner"
+   ],
+   "requires_all": [
+    "batter"
+   ],
+   "needs_have": [
+    "batter"
+   ],
+   "time": 5,
+   "cuisine": "south",
+   "diet": "veg",
+   "base": "dosa",
+   "serving": "2 dosas",
+   "nutrition": {
+    "kcal": 270,
+    "carbs_g": 44,
+    "protein_g": 6,
+    "fat_g": 8,
+    "fibre_g": 2,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "plain_sambar",
+   "name": "Plain sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 18,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 4,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "carrot_sambar",
+   "name": "Carrot sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "carrot",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 20,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 5,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "drumstick_sambar",
+   "name": "Drumstick sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "drumstick",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 135,
+    "carbs_g": 19,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 5,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "brinjal_sambar",
+   "name": "Brinjal sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 135,
+    "carbs_g": 19,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 5,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "radish_sambar",
+   "name": "Radish sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "radish",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 18,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 5,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "ladies_finger_sambar",
+   "name": "Vendakkai sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ladies_finger",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 20,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 5,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "onion_sambar",
+   "name": "Onion sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "onion",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "time": 40,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 145,
+    "carbs_g": 21,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 4,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "mixed_veg_sambar",
+   "name": "Mixed vegetable sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "drumstick",
+     "brinjal",
+     "pumpkin",
+     "radish",
+     "potato",
+     "ladies_finger",
+     "chow_chow",
+     "cluster_beans",
+     "broad_beans",
+     "ash_gourd",
+     "yam",
+     "any_veg"
+    ],
+    2
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 45,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 150,
+    "carbs_g": 22,
+    "protein_g": 8,
+    "fat_g": 4,
+    "fibre_g": 6,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "tomato_rasam",
+   "name": "Tomato rasam",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "tomato",
+    "tamarind",
+    "pepper",
+    "jeera"
+   ],
+   "optional": [
+    "toor_dal",
+    "garlic"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 60,
+    "carbs_g": 9,
+    "protein_g": 2,
+    "fat_g": 2,
+    "fibre_g": 1.5,
+    "sodium_mg": 600
+   },
+   "watery": true
+  },
+  {
+   "id": "pepper_rasam",
+   "name": "Pepper rasam",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "tamarind",
+    "pepper",
+    "jeera",
+    "garlic"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 55,
+    "carbs_g": 8,
+    "protein_g": 2,
+    "fat_g": 2,
+    "fibre_g": 1,
+    "sodium_mg": 600
+   },
+   "watery": true
+  },
+  {
+   "id": "lemon_rasam",
+   "name": "Lemon rasam",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "lemon",
+    "toor_dal",
+    "pepper",
+    "jeera"
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 70,
+    "carbs_g": 10,
+    "protein_g": 3,
+    "fat_g": 2,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   },
+   "watery": true
+  },
+  {
+   "id": "kara_kuzhambu",
+   "name": "Kara kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "tomato",
+    "curry_leaves"
+   ],
+   "time": 35,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 14,
+    "protein_g": 2,
+    "fat_g": 7,
+    "fibre_g": 3,
+    "sodium_mg": 650
+   },
+   "requires_any": [
+    [
+     "onion",
+     "radish",
+     "pumpkin",
+     "shallots",
+     "bitter_gourd"
+    ],
+    1
+   ]
+  },
+  {
+   "id": "vatha_kuzhambu",
+   "name": "Vatha kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "vathal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "garlic",
+    "onion",
+    "curry_leaves",
+    "shallots"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 12,
+    "protein_g": 2,
+    "fat_g": 7,
+    "fibre_g": 2,
+    "sodium_mg": 700
+   }
+  },
+  {
+   "id": "mor_kuzhambu",
+   "name": "Mor kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "curd"
+   ],
+   "optional": [
+    "ladies_finger",
+    "coconut",
+    "ash_gourd",
+    "chow_chow",
+    "cucumber"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 10,
+    "protein_g": 5,
+    "fat_g": 9,
+    "fibre_g": 2,
+    "sodium_mg": 500
+   },
+   "watery": true
+  },
+  {
+   "id": "dal_tadka",
+   "name": "Dal tadka",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "toor_dal",
+    "onion",
+    "tomato",
+    "jeera"
+   ],
+   "time": 35,
+   "cuisine": "north",
+   "diet": "veg",
+   "goes_with": [
+    "rice",
+    "roti"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 24,
+    "protein_g": 10,
+    "fat_g": 5,
+    "fibre_g": 6,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "cabbage_kootu",
+   "name": "Cabbage kootu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cabbage",
+    "moong_dal"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 35,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 150,
+    "carbs_g": 18,
+    "protein_g": 7,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "chow_chow_kootu",
+   "name": "Chow chow kootu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chow_chow",
+    "moong_dal"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 35,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 17,
+    "protein_g": 7,
+    "fat_g": 6,
+    "fibre_g": 4,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "pumpkin_kootu",
+   "name": "Pumpkin kootu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pumpkin",
+    "moong_dal"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 35,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 150,
+    "carbs_g": 19,
+    "protein_g": 7,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "veg_kurma",
+   "name": "Vegetable kurma",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "coconut",
+    "onion"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "potato",
+     "peas",
+     "cauliflower",
+     "capsicum",
+     "chow_chow",
+     "broad_beans",
+     "mushroom",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "time": 45,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 15,
+    "protein_g": 5,
+    "fat_g": 13,
+    "fibre_g": 5,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "carrot_beans_poriyal",
+   "name": "Carrot beans poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "carrot",
+    "beans"
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 11,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "beans_poriyal",
+   "name": "Beans poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "beans"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 100,
+    "carbs_g": 9,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "carrot_poriyal",
+   "name": "Carrot poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "carrot"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 12,
+    "protein_g": 2,
+    "fat_g": 6,
+    "fibre_g": 4,
+    "sodium_mg": 320
+   }
+  },
+  {
+   "id": "cabbage_poriyal",
+   "name": "Cabbage poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cabbage"
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 95,
+    "carbs_g": 9,
+    "protein_g": 2,
+    "fat_g": 6,
+    "fibre_g": 3,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "beetroot_poriyal",
+   "name": "Beetroot poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "beetroot"
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 115,
+    "carbs_g": 14,
+    "protein_g": 2,
+    "fat_g": 6,
+    "fibre_g": 4,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "potato_fry",
+   "name": "Potato roast",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 200,
+    "carbs_g": 25,
+    "protein_g": 3,
+    "fat_g": 10,
+    "fibre_g": 3,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "raw_banana_fry",
+   "name": "Raw banana fry",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "raw_banana"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 26,
+    "protein_g": 2,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "ladies_finger_fry",
+   "name": "Vendakkai fry",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ladies_finger"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 10,
+    "protein_g": 3,
+    "fat_g": 9,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "brinjal_fry",
+   "name": "Brinjal fry",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 10,
+    "protein_g": 2,
+    "fat_g": 10,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "cauliflower_poriyal",
+   "name": "Cauliflower poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cauliflower"
+   ],
+   "optional": [
+    "onion",
+    "peas"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 9,
+    "protein_g": 3,
+    "fat_g": 7,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "capsicum_poriyal",
+   "name": "Capsicum poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "capsicum"
+   ],
+   "optional": [
+    "onion",
+    "potato"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 100,
+    "carbs_g": 9,
+    "protein_g": 2,
+    "fat_g": 7,
+    "fibre_g": 3,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "spinach_poriyal",
+   "name": "Keerai poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "spinach"
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 90,
+    "carbs_g": 6,
+    "protein_g": 4,
+    "fat_g": 6,
+    "fibre_g": 3,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "mixed_veg_poriyal",
+   "name": "Mixed vegetable poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "cabbage",
+     "peas",
+     "potato",
+     "beetroot",
+     "capsicum",
+     "cluster_beans",
+     "broad_beans",
+     "any_veg"
+    ],
+    2
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 13,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 320
+   }
+  },
+  {
+   "id": "egg_poriyal",
+   "name": "Egg poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg",
+    "onion"
+   ],
+   "time": 15,
+   "cuisine": "south",
+   "diet": "egg",
+   "serving": "2 eggs",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 4,
+    "protein_g": 13,
+    "fat_g": 13,
+    "fibre_g": 1,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "veg_rava_kichdi",
+   "name": "Rava kichdi",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rava",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "beans",
+    "peas",
+    "tomato",
+    "potato"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 48,
+    "protein_g": 8,
+    "fat_g": 10,
+    "fibre_g": 4,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "dal_kichdi",
+   "name": "Dal kichdi",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "toor_dal"
+   ],
+   "optional": [
+    "carrot",
+    "beans",
+    "peas",
+    "potato",
+    "tomato",
+    "onion",
+    "spinach",
+    "bottle_gourd",
+    "any_veg"
+   ],
+   "time": 35,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 52,
+    "protein_g": 12,
+    "fat_g": 8,
+    "fibre_g": 6,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "rava_upma",
+   "name": "Rava upma",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rava",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "peas",
+    "tomato"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 45,
+    "protein_g": 7,
+    "fat_g": 10,
+    "fibre_g": 3,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "semiya_upma",
+   "name": "Semiya upma",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "vermicelli",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "beans",
+    "peas",
+    "tomato"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 290,
+    "carbs_g": 47,
+    "protein_g": 7,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "poha",
+   "name": "Poha",
+   "role": "one_pot",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "poha",
+    "onion"
+   ],
+   "optional": [
+    "potato",
+    "peas",
+    "lemon"
+   ],
+   "time": 20,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 270,
+    "carbs_g": 45,
+    "protein_g": 5,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "ven_pongal",
+   "name": "Ven pongal",
+   "role": "one_pot",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "rice",
+    "moong_dal",
+    "pepper",
+    "jeera"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 45,
+    "protein_g": 10,
+    "fat_g": 12,
+    "fibre_g": 4,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "tomato_rice",
+   "name": "Tomato rice",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "tomato",
+    "onion"
+   ],
+   "optional": [
+    "peas",
+    "carrot"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 340,
+    "carbs_g": 58,
+    "protein_g": 6,
+    "fat_g": 9,
+    "fibre_g": 3,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "lemon_rice",
+   "name": "Lemon rice",
+   "role": "one_pot",
+   "meals": [
+    "lunch"
+   ],
+   "requires_all": [
+    "rice",
+    "lemon"
+   ],
+   "optional": [
+    "carrot"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 56,
+    "protein_g": 6,
+    "fat_g": 9,
+    "fibre_g": 2,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "curd_rice",
+   "name": "Curd rice",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "curd"
+   ],
+   "optional": [
+    "carrot",
+    "cucumber",
+    "raw_mango"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 48,
+    "protein_g": 9,
+    "fat_g": 7,
+    "fibre_g": 1,
+    "sodium_mg": 400
+   },
+   "sides": [
+    "thokku"
+   ]
+  },
+  {
+   "id": "veg_pulao",
+   "name": "Vegetable pulao",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "onion"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "peas",
+     "potato",
+     "cauliflower",
+     "capsicum",
+     "mushroom",
+     "paneer",
+     "broad_beans",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "time": 40,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 350,
+    "carbs_g": 58,
+    "protein_g": 7,
+    "fat_g": 10,
+    "fibre_g": 4,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "bisi_bele_bath",
+   "name": "Bisi bele bath",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "peas",
+     "potato",
+     "drumstick",
+     "brinjal",
+     "capsicum",
+     "chow_chow",
+     "pumpkin",
+     "broad_beans",
+     "cluster_beans",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 60,
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 58,
+    "protein_g": 13,
+    "fat_g": 11,
+    "fibre_g": 7,
+    "sodium_mg": 700
+   }
+  },
+  {
+   "id": "egg_fried_rice",
+   "name": "Egg fried rice",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "egg",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "beans",
+    "capsicum",
+    "cabbage"
+   ],
+   "time": 35,
+   "cuisine": "indo_chinese",
+   "diet": "egg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 420,
+    "carbs_g": 58,
+    "protein_g": 14,
+    "fat_g": 14,
+    "fibre_g": 3,
+    "sodium_mg": 800
+   }
+  },
+  {
+   "id": "carrot_tomato_soup",
+   "name": "Carrot tomato soup",
+   "role": "soup",
+   "meals": [
+    "dinner"
+   ],
+   "requires_all": [
+    "carrot",
+    "tomato"
+   ],
+   "optional": [
+    "onion",
+    "garlic"
+   ],
+   "time": 30,
+   "cuisine": "continental",
+   "diet": "veg",
+   "serving": "1 bowl",
+   "nutrition": {
+    "kcal": 90,
+    "carbs_g": 14,
+    "protein_g": 2,
+    "fat_g": 3,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "tomato_soup",
+   "name": "Tomato soup",
+   "role": "soup",
+   "meals": [
+    "dinner"
+   ],
+   "requires_all": [
+    "tomato"
+   ],
+   "optional": [
+    "onion",
+    "garlic"
+   ],
+   "time": 25,
+   "cuisine": "continental",
+   "diet": "veg",
+   "serving": "1 bowl",
+   "nutrition": {
+    "kcal": 80,
+    "carbs_g": 12,
+    "protein_g": 2,
+    "fat_g": 3,
+    "fibre_g": 2,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "mixed_veg_soup",
+   "name": "Mixed vegetable soup",
+   "role": "soup",
+   "meals": [
+    "dinner"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "cabbage",
+     "peas",
+     "capsicum",
+     "cauliflower"
+    ],
+    2
+   ],
+   "optional": [
+    "onion",
+    "garlic",
+    "tomato"
+   ],
+   "time": 30,
+   "cuisine": "continental",
+   "diet": "veg",
+   "serving": "1 bowl",
+   "nutrition": {
+    "kcal": 85,
+    "carbs_g": 12,
+    "protein_g": 3,
+    "fat_g": 3,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "dosa",
+   "name": "Plain dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter"
+   ],
+   "time": 5,
+   "cuisine": "south",
+   "sides": [
+    "sambar",
+    "chutney",
+    "podi"
+   ],
+   "diet": "veg",
+   "serving": "2 dosas",
+   "nutrition": {
+    "kcal": 270,
+    "carbs_g": 44,
+    "protein_g": 6,
+    "fat_g": 8,
+    "fibre_g": 2,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "onion_uttapam",
+   "name": "Onion uttapam",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "tomato"
+   ],
+   "time": 10,
+   "cuisine": "south",
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "2 uttapams",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 50,
+    "protein_g": 8,
+    "fat_g": 10,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "idli",
+   "name": "Idli",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter"
+   ],
+   "time": 15,
+   "cuisine": "south",
+   "sides": [
+    "sambar",
+    "chutney",
+    "podi"
+   ],
+   "diet": "veg",
+   "serving": "3 idlis",
+   "nutrition": {
+    "kcal": 210,
+    "carbs_g": 44,
+    "protein_g": 7,
+    "fat_g": 1,
+    "fibre_g": 2,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "masala_omelette",
+   "name": "Masala omelette",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "capsicum"
+   ],
+   "time": 10,
+   "cuisine": "south",
+   "diet": "egg",
+   "serving": "2 eggs",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 4,
+    "protein_g": 13,
+    "fat_g": 14,
+    "fibre_g": 1,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "egg_bhurji",
+   "name": "Egg bhurji",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "capsicum"
+   ],
+   "time": 15,
+   "cuisine": "north",
+   "diet": "egg",
+   "serving": "2 eggs",
+   "nutrition": {
+    "kcal": 200,
+    "carbs_g": 5,
+    "protein_g": 13,
+    "fat_g": 14,
+    "fibre_g": 1,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "aloo_paratha",
+   "name": "Aloo paratha",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "atta"
+   ],
+   "time": 50,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 parathas",
+   "nutrition": {
+    "kcal": 480,
+    "carbs_g": 66,
+    "protein_g": 11,
+    "fat_g": 18,
+    "fibre_g": 7,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "veg_sandwich",
+   "name": "Vegetable sandwich",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "bread"
+   ],
+   "requires_any": [
+    [
+     "tomato",
+     "cucumber",
+     "onion",
+     "capsicum",
+     "carrot",
+     "potato"
+    ],
+    2
+   ],
+   "time": 15,
+   "cuisine": "continental",
+   "diet": "veg",
+   "serving": "2 sandwiches",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 44,
+    "protein_g": 9,
+    "fat_g": 10,
+    "fibre_g": 4,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "onion_pakoda",
+   "name": "Onion pakoda",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "onion",
+    "besan"
+   ],
+   "optional": [
+    "green_chilli",
+    "curry_leaves"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 30,
+    "protein_g": 8,
+    "fat_g": 17,
+    "fibre_g": 4,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "masala_vada",
+   "name": "Masala vada",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "chana_dal",
+    "onion"
+   ],
+   "optional": [
+    "green_chilli",
+    "curry_leaves"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "wait": "Soak chana dal for 2 hours first",
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "4 vadas",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 30,
+    "protein_g": 12,
+    "fat_g": 15,
+    "fibre_g": 7,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "veg_bajji",
+   "name": "Vegetable bajji",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "besan"
+   ],
+   "requires_any": [
+    [
+     "raw_banana",
+     "potato",
+     "onion",
+     "capsicum",
+     "brinjal"
+    ],
+    1
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "6 bajjis",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 28,
+    "protein_g": 7,
+    "fat_g": 16,
+    "fibre_g": 4,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "aloo_bonda",
+   "name": "Aloo bonda",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "potato",
+    "besan"
+   ],
+   "optional": [
+    "onion",
+    "peas"
+   ],
+   "time": 40,
+   "cuisine": "south",
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "serving": "3 bondas",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 36,
+    "protein_g": 7,
+    "fat_g": 17,
+    "fibre_g": 4,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "veg_cutlet",
+   "name": "Vegetable cutlet",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "potato"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "peas",
+     "beetroot",
+     "cabbage"
+    ],
+    1
+   ],
+   "optional": [
+    "onion",
+    "rava"
+   ],
+   "time": 45,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3 cutlets",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 38,
+    "protein_g": 6,
+    "fat_g": 14,
+    "fibre_g": 5,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "chana_sundal",
+   "name": "Chana sundal",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "chickpeas"
+   ],
+   "optional": [
+    "coconut",
+    "onion",
+    "carrot"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "wait": "Soak chickpeas overnight (skip if using a can)",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 200,
+    "carbs_g": 30,
+    "protein_g": 10,
+    "fat_g": 5,
+    "fibre_g": 8,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "masala_pori",
+   "name": "Masala pori",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "pori",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "carrot",
+    "cucumber",
+    "lemon"
+   ],
+   "time": 10,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 bowl",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 30,
+    "protein_g": 4,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "cucumber_carrot_salad",
+   "name": "Kosambari salad",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_any": [
+    [
+     "cucumber",
+     "carrot"
+    ],
+    1
+   ],
+   "optional": [
+    "moong_dal",
+    "coconut",
+    "lemon"
+   ],
+   "time": 10,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 bowl",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 14,
+    "protein_g": 6,
+    "fat_g": 4,
+    "fibre_g": 4,
+    "sodium_mg": 200
+   }
+  },
+  {
+   "id": "onion_dosa",
+   "name": "Onion dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter",
+    "onion"
+   ],
+   "optional": [
+    "coriander_leaves"
+   ],
+   "time": 8,
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "2 dosas",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 48,
+    "protein_g": 7,
+    "fat_g": 9,
+    "fibre_g": 3,
+    "sodium_mg": 420
+   }
+  },
+  {
+   "id": "podi_dosa",
+   "name": "Podi dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter",
+    "idli_podi"
+   ],
+   "time": 5,
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "2 dosas",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 48,
+    "protein_g": 8,
+    "fat_g": 12,
+    "fibre_g": 3,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "masala_dosa",
+   "name": "Masala dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter",
+    "potato",
+    "onion"
+   ],
+   "optional": [
+    "peas",
+    "carrot"
+   ],
+   "time": 30,
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "2 dosas",
+   "nutrition": {
+    "kcal": 450,
+    "carbs_g": 66,
+    "protein_g": 10,
+    "fat_g": 16,
+    "fibre_g": 5,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "egg_dosa",
+   "name": "Egg dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter",
+    "egg"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 8,
+   "sides": [
+    "chutney"
+   ],
+   "diet": "egg",
+   "cuisine": "south",
+   "serving": "2 dosas",
+   "nutrition": {
+    "kcal": 400,
+    "carbs_g": 46,
+    "protein_g": 16,
+    "fat_g": 16,
+    "fibre_g": 2,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "tomato_uttapam",
+   "name": "Tomato uttapam",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter",
+    "tomato"
+   ],
+   "optional": [
+    "onion",
+    "carrot",
+    "coriander_leaves"
+   ],
+   "time": 10,
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "2 uttapams",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 50,
+    "protein_g": 8,
+    "fat_g": 10,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "kara_paniyaram",
+   "name": "Kara kuzhi paniyaram",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "curry_leaves",
+    "coriander_leaves"
+   ],
+   "time": 15,
+   "sides": [
+    "chutney"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "8 pieces",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 44,
+    "protein_g": 7,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "chana_masala",
+   "name": "Chana masala",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chickpeas",
+    "onion",
+    "tomato"
+   ],
+   "optional": [
+    "ginger",
+    "garlic",
+    "coriander_leaves"
+   ],
+   "time": 45,
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "wait": "Soak chickpeas overnight (skip if using a can)",
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 240,
+    "carbs_g": 32,
+    "protein_g": 11,
+    "fat_g": 8,
+    "fibre_g": 9,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "potato_kurma",
+   "name": "Potato kurma",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "onion",
+    "tomato"
+   ],
+   "optional": [
+    "coconut",
+    "peas"
+   ],
+   "time": 40,
+   "goes_with": [
+    "roti",
+    "dosa"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 200,
+    "carbs_g": 26,
+    "protein_g": 4,
+    "fat_g": 9,
+    "fibre_g": 4,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "egg_curry",
+   "name": "Egg curry",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "ginger",
+    "garlic",
+    "coconut"
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "diet": "egg",
+   "cuisine": "south",
+   "serving": "2 eggs + gravy",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 10,
+    "protein_g": 14,
+    "fat_g": 18,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "poondu_kulambu",
+   "name": "Poondu kulambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "garlic",
+    "onion",
+    "tomato",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "curry_leaves"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 14,
+    "protein_g": 3,
+    "fat_g": 8,
+    "fibre_g": 2,
+    "sodium_mg": 650
+   },
+   "needs_picked": [
+    "garlic"
+   ]
+  },
+  {
+   "id": "chicken_curry",
+   "name": "Chicken curry",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "ginger",
+    "garlic",
+    "coconut",
+    "coriander_leaves",
+    "chicken_curry_cut",
+    "chicken_boneless"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "diet": "nonveg",
+   "cuisine": "south",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 8,
+    "protein_g": 30,
+    "fat_g": 18,
+    "fibre_g": 2,
+    "sodium_mg": 650
+   },
+   "time_with": {
+    "chicken_boneless": 30
+   }
+  },
+  {
+   "id": "pepper_chicken",
+   "name": "Pepper chicken fry",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "pepper"
+   ],
+   "optional": [
+    "onion",
+    "ginger",
+    "garlic",
+    "curry_leaves",
+    "chicken_boneless",
+    "chicken_wings",
+    "chicken_keema"
+   ],
+   "time": 35,
+   "diet": "nonveg",
+   "cuisine": "south",
+   "serving": "1 serving",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 5,
+    "protein_g": 28,
+    "fat_g": 16,
+    "fibre_g": 1,
+    "sodium_mg": 550
+   },
+   "time_with": {
+    "chicken_boneless": 25,
+    "chicken_keema": 20
+   }
+  },
+  {
+   "id": "chicken_biryani",
+   "name": "Chicken biryani",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "chicken"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "curd",
+    "pudina",
+    "coriander_leaves",
+    "ginger",
+    "garlic",
+    "chicken_curry_cut"
+   ],
+   "time": 75,
+   "diet": "nonveg",
+   "cuisine": "south",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 520,
+    "carbs_g": 62,
+    "protein_g": 26,
+    "fat_g": 18,
+    "fibre_g": 3,
+    "sodium_mg": 900
+   }
+  },
+  {
+   "id": "masala_pasta",
+   "name": "Masala pasta",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pasta",
+    "onion",
+    "tomato"
+   ],
+   "optional": [
+    "capsicum",
+    "carrot",
+    "peas",
+    "garlic"
+   ],
+   "time": 30,
+   "cuisine": "indo_italian",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 62,
+    "protein_g": 11,
+    "fat_g": 10,
+    "fibre_g": 5,
+    "sodium_mg": 600
+   },
+   "needs_have": [
+    "pasta"
+   ]
+  },
+  {
+   "id": "coconut_chutney",
+   "name": "Coconut chutney",
+   "role": "accompaniment",
+   "acc_type": "chutney",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "coconut"
+   ],
+   "time": 10,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "ginger",
+    "curry_leaves"
+   ],
+   "serving": "3 tbsp",
+   "nutrition": {
+    "kcal": 90,
+    "carbs_g": 4,
+    "protein_g": 2,
+    "fat_g": 8,
+    "fibre_g": 2,
+    "sodium_mg": 150
+   }
+  },
+  {
+   "id": "tomato_chutney",
+   "name": "Tomato chutney",
+   "role": "accompaniment",
+   "acc_type": "chutney",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "tomato",
+    "onion"
+   ],
+   "time": 20,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "garlic"
+   ],
+   "serving": "3 tbsp",
+   "nutrition": {
+    "kcal": 60,
+    "carbs_g": 6,
+    "protein_g": 1,
+    "fat_g": 4,
+    "fibre_g": 1,
+    "sodium_mg": 200
+   }
+  },
+  {
+   "id": "kara_chutney",
+   "name": "Kara chutney (onion)",
+   "role": "accompaniment",
+   "acc_type": "chutney",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "onion",
+    "tamarind"
+   ],
+   "time": 15,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "tomato",
+    "garlic"
+   ],
+   "serving": "3 tbsp",
+   "nutrition": {
+    "kcal": 60,
+    "carbs_g": 6,
+    "protein_g": 1,
+    "fat_g": 4,
+    "fibre_g": 1,
+    "sodium_mg": 220
+   }
+  },
+  {
+   "id": "coriander_chutney",
+   "name": "Coriander chutney",
+   "role": "accompaniment",
+   "acc_type": "chutney",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "coriander_leaves"
+   ],
+   "time": 10,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "coconut",
+    "ginger"
+   ],
+   "serving": "3 tbsp",
+   "nutrition": {
+    "kcal": 45,
+    "carbs_g": 4,
+    "protein_g": 1,
+    "fat_g": 3,
+    "fibre_g": 2,
+    "sodium_mg": 150
+   }
+  },
+  {
+   "id": "pudina_chutney",
+   "name": "Pudina chutney",
+   "role": "accompaniment",
+   "acc_type": "chutney",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "pudina"
+   ],
+   "time": 10,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "coconut",
+    "coriander_leaves"
+   ],
+   "serving": "3 tbsp",
+   "nutrition": {
+    "kcal": 45,
+    "carbs_g": 4,
+    "protein_g": 1,
+    "fat_g": 3,
+    "fibre_g": 2,
+    "sodium_mg": 150
+   }
+  },
+  {
+   "id": "peanut_chutney",
+   "name": "Peanut chutney",
+   "role": "accompaniment",
+   "acc_type": "chutney",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "peanut"
+   ],
+   "time": 15,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "garlic"
+   ],
+   "serving": "3 tbsp",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 4,
+    "protein_g": 4,
+    "fat_g": 9,
+    "fibre_g": 2,
+    "sodium_mg": 150
+   }
+  },
+  {
+   "id": "inji_chutney",
+   "name": "Inji chutney (ginger)",
+   "role": "accompaniment",
+   "acc_type": "chutney",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "ginger",
+    "tamarind"
+   ],
+   "time": 15,
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "2 tbsp",
+   "nutrition": {
+    "kcal": 60,
+    "carbs_g": 10,
+    "protein_g": 1,
+    "fat_g": 2,
+    "fibre_g": 1,
+    "sodium_mg": 250
+   },
+   "needs_picked": [
+    "ginger"
+   ]
+  },
+  {
+   "id": "karuveppilai_chutney",
+   "name": "Karuveppilai chutney (curry leaf)",
+   "role": "accompaniment",
+   "acc_type": "chutney",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "curry_leaves",
+    "urad_dal",
+    "tamarind"
+   ],
+   "time": 15,
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "3 tbsp",
+   "nutrition": {
+    "kcal": 60,
+    "carbs_g": 6,
+    "protein_g": 2,
+    "fat_g": 3,
+    "fibre_g": 2,
+    "sodium_mg": 200
+   },
+   "needs_picked": [
+    "curry_leaves"
+   ]
+  },
+  {
+   "id": "tiffin_sambar",
+   "name": "Tiffin sambar",
+   "role": "accompaniment",
+   "acc_type": "sambar",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "time": 30,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "onion",
+    "tomato",
+    "carrot",
+    "drumstick",
+    "brinjal"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 18,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 4,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "brinjal_gothsu",
+   "name": "Brinjal gothsu",
+   "role": "accompaniment",
+   "acc_type": "sambar",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal",
+    "tamarind"
+   ],
+   "time": 30,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "onion",
+    "tomato",
+    "moong_dal"
+   ],
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 90,
+    "carbs_g": 10,
+    "protein_g": 2,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "podi_with_oil",
+   "name": "Idli podi with oil",
+   "role": "accompaniment",
+   "acc_type": "podi",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "idli_podi"
+   ],
+   "time": 2,
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "2 tbsp + oil",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 10,
+    "protein_g": 5,
+    "fat_g": 7,
+    "fibre_g": 3,
+    "sodium_mg": 200
+   }
+  },
+  {
+   "id": "onion_raita",
+   "name": "Onion raita",
+   "role": "accompaniment",
+   "acc_type": "raita",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "curd",
+    "onion"
+   ],
+   "time": 10,
+   "diet": "veg",
+   "cuisine": "south",
+   "optional": [
+    "cucumber",
+    "carrot",
+    "coriander_leaves"
+   ],
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 70,
+    "carbs_g": 6,
+    "protein_g": 4,
+    "fat_g": 3,
+    "fibre_g": 1,
+    "sodium_mg": 150
+   }
+  },
+  {
+   "id": "bread_omelette",
+   "name": "Bread omelette",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg",
+    "bread"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "coriander_leaves"
+   ],
+   "time": 10,
+   "diet": "egg",
+   "cuisine": "south",
+   "serving": "2 slices + 2 eggs",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 28,
+    "protein_g": 17,
+    "fat_g": 16,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "bread_upma",
+   "name": "Bread upma",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "bread",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "capsicum",
+    "curry_leaves"
+   ],
+   "time": 15,
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 38,
+    "protein_g": 7,
+    "fat_g": 9,
+    "fibre_g": 3,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "thayir_aval",
+   "name": "Thayir aval (curd poha)",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "poha",
+    "curd"
+   ],
+   "optional": [
+    "cucumber",
+    "carrot",
+    "coriander_leaves",
+    "curry_leaves"
+   ],
+   "time": 10,
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "1 bowl",
+   "nutrition": {
+    "kcal": 230,
+    "carbs_g": 38,
+    "protein_g": 7,
+    "fat_g": 5,
+    "fibre_g": 1,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "besan_chilla",
+   "name": "Besan chilla",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "besan",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "coriander_leaves",
+    "capsicum"
+   ],
+   "time": 15,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 chillas",
+   "nutrition": {
+    "kcal": 250,
+    "carbs_g": 26,
+    "protein_g": 12,
+    "fat_g": 10,
+    "fibre_g": 6,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "quick_lemon_rice",
+   "name": "Lemon rice (leftover rice)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cooked_rice",
+    "lemon"
+   ],
+   "optional": [
+    "peanut",
+    "curry_leaves"
+   ],
+   "time": 10,
+   "replaces": [
+    "lemon_rice"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 56,
+    "protein_g": 6,
+    "fat_g": 9,
+    "fibre_g": 2,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "quick_curd_rice",
+   "name": "Curd rice (leftover rice)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cooked_rice",
+    "curd"
+   ],
+   "optional": [
+    "cucumber",
+    "carrot",
+    "coriander_leaves"
+   ],
+   "time": 10,
+   "replaces": [
+    "curd_rice"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 48,
+    "protein_g": 9,
+    "fat_g": 7,
+    "fibre_g": 1,
+    "sodium_mg": 400
+   },
+   "sides": [
+    "thokku"
+   ]
+  },
+  {
+   "id": "coconut_rice",
+   "name": "Coconut rice",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cooked_rice",
+    "coconut"
+   ],
+   "optional": [
+    "peanut",
+    "curry_leaves"
+   ],
+   "time": 15,
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 400,
+    "carbs_g": 56,
+    "protein_g": 6,
+    "fat_g": 16,
+    "fibre_g": 4,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "quick_tomato_rice",
+   "name": "Tomato rice (leftover rice)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cooked_rice",
+    "tomato",
+    "onion"
+   ],
+   "optional": [
+    "peas",
+    "coriander_leaves"
+   ],
+   "time": 15,
+   "replaces": [
+    "tomato_rice"
+   ],
+   "diet": "veg",
+   "cuisine": "south",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 340,
+    "carbs_g": 58,
+    "protein_g": 6,
+    "fat_g": 9,
+    "fibre_g": 3,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "quick_egg_fried_rice",
+   "name": "Egg fried rice (leftover rice)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cooked_rice",
+    "egg"
+   ],
+   "optional": [
+    "onion",
+    "carrot",
+    "beans",
+    "capsicum",
+    "cabbage"
+   ],
+   "time": 15,
+   "diet": "egg",
+   "cuisine": "indo_chinese",
+   "replaces": [
+    "egg_fried_rice"
+   ],
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 420,
+    "carbs_g": 58,
+    "protein_g": 14,
+    "fat_g": 14,
+    "fibre_g": 3,
+    "sodium_mg": 800
+   }
+  },
+  {
+   "id": "vendakkai_puli_kuzhambu",
+   "name": "Vendakkai puli kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ladies_finger",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "curry_leaves"
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 13,
+    "protein_g": 2,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 650
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "kathirikai_puli_kuzhambu",
+   "name": "Kathirikai puli kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "curry_leaves"
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 135,
+    "carbs_g": 14,
+    "protein_g": 2,
+    "fat_g": 8,
+    "fibre_g": 4,
+    "sodium_mg": 650
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "kathirikai_murungakkai_kuzhambu",
+   "name": "Kathirikai murungakkai kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal",
+    "drumstick",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "curry_leaves"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 15,
+    "protein_g": 3,
+    "fat_g": 8,
+    "fibre_g": 4,
+    "sodium_mg": 650
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "chettinad_chicken",
+   "name": "Chettinad chicken",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "pepper"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "coconut",
+    "curry_leaves",
+    "chicken_curry_cut",
+    "chicken_boneless"
+   ],
+   "time": 45,
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 360,
+    "carbs_g": 8,
+    "protein_g": 30,
+    "fat_g": 23,
+    "fibre_g": 3,
+    "sodium_mg": 700
+   },
+   "cuisine": "south",
+   "time_with": {
+    "chicken_boneless": 35
+   }
+  },
+  {
+   "id": "chicken_kuzhambu",
+   "name": "Chicken kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "coconut",
+    "curry_leaves",
+    "chicken_curry_cut"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice",
+    "dosa"
+   ],
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 9,
+    "protein_g": 27,
+    "fat_g": 17,
+    "fibre_g": 2,
+    "sodium_mg": 700
+   },
+   "cuisine": "south"
+  },
+  {
+   "id": "chicken_kurma",
+   "name": "Chicken kurma",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "coconut"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "curd",
+    "chicken_curry_cut"
+   ],
+   "time": 45,
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 10,
+    "protein_g": 28,
+    "fat_g": 25,
+    "fibre_g": 3,
+    "sodium_mg": 650
+   },
+   "cuisine": "south"
+  },
+  {
+   "id": "chicken_65",
+   "name": "Chicken 65",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken"
+   ],
+   "optional": [
+    "curd",
+    "curry_leaves",
+    "chicken_boneless",
+    "chicken_wings"
+   ],
+   "time": 35,
+   "diet": "nonveg",
+   "serving": "1 serving",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 12,
+    "protein_g": 26,
+    "fat_g": 20,
+    "fibre_g": 1,
+    "sodium_mg": 750
+   },
+   "cuisine": "south",
+   "time_with": {
+    "chicken_boneless": 25
+   }
+  },
+  {
+   "id": "butter_chicken",
+   "name": "Butter chicken",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "butter",
+    "tomato"
+   ],
+   "optional": [
+    "onion",
+    "curd",
+    "chicken_boneless",
+    "fresh_cream"
+   ],
+   "time": 45,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "diet": "nonveg",
+   "cuisine": "north",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 430,
+    "carbs_g": 12,
+    "protein_g": 30,
+    "fat_g": 29,
+    "fibre_g": 2,
+    "sodium_mg": 800
+   },
+   "time_with": {
+    "chicken_boneless": 35
+   }
+  },
+  {
+   "id": "gongura_pachadi",
+   "name": "Gongura pachadi",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "gongura"
+   ],
+   "optional": [
+    "onion",
+    "garlic"
+   ],
+   "time": 20,
+   "cuisine": "andhra",
+   "serving": "2 tbsp",
+   "nutrition": {
+    "kcal": 70,
+    "carbs_g": 4,
+    "protein_g": 1,
+    "fat_g": 6,
+    "fibre_g": 2,
+    "sodium_mg": 350
+   },
+   "diet": "veg"
+  },
+  {
+   "id": "gongura_pappu",
+   "name": "Gongura pappu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "gongura",
+    "toor_dal"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "garlic"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice",
+    "roti"
+   ],
+   "cuisine": "andhra",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 24,
+    "protein_g": 10,
+    "fat_g": 6,
+    "fibre_g": 7,
+    "sodium_mg": 500
+   },
+   "diet": "veg"
+  },
+  {
+   "id": "gongura_chicken",
+   "name": "Gongura chicken",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "gongura"
+   ],
+   "optional": [
+    "onion",
+    "garlic",
+    "chicken_curry_cut"
+   ],
+   "time": 45,
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "diet": "nonveg",
+   "cuisine": "andhra",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 350,
+    "carbs_g": 9,
+    "protein_g": 29,
+    "fat_g": 22,
+    "fibre_g": 4,
+    "sodium_mg": 750
+   }
+  },
+  {
+   "id": "scrambled_egg",
+   "name": "Scrambled eggs",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg"
+   ],
+   "optional": [
+    "butter",
+    "onion",
+    "bread"
+   ],
+   "time": 10,
+   "diet": "egg",
+   "cuisine": "continental",
+   "serving": "2 eggs",
+   "nutrition": {
+    "kcal": 200,
+    "carbs_g": 2,
+    "protein_g": 13,
+    "fat_g": 15,
+    "fibre_g": 0,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "cheese_omelette",
+   "name": "Cheese masala omelette",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg",
+    "cheese"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "capsicum"
+   ],
+   "time": 12,
+   "diet": "egg",
+   "serving": "2 eggs + cheese",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 4,
+    "protein_g": 19,
+    "fat_g": 21,
+    "fibre_g": 1,
+    "sodium_mg": 550
+   },
+   "cuisine": "south"
+  },
+  {
+   "id": "kathirikai_murungakkai_sambar",
+   "name": "Kathirikai murungakkai sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal",
+    "drumstick",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 45,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 150,
+    "carbs_g": 21,
+    "protein_g": 8,
+    "fat_g": 4,
+    "fibre_g": 6,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "kathirikai_murungakkai_maangai_sambar",
+   "name": "Kathirikai murungakkai maangai sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal",
+    "drumstick",
+    "raw_mango",
+    "toor_dal",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "tamarind"
+   ],
+   "time": 45,
+   "cuisine": "south",
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 155,
+    "carbs_g": 23,
+    "protein_g": 8,
+    "fat_g": 4,
+    "fibre_g": 6,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "puli_sadham",
+   "name": "Puli sadham (tamarind rice)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "tamarind"
+   ],
+   "optional": [
+    "peanut",
+    "curry_leaves"
+   ],
+   "time": 30,
+   "time_with": {
+    "cooked_rice": 12
+   },
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 62,
+    "protein_g": 7,
+    "fat_g": 12,
+    "fibre_g": 3,
+    "sodium_mg": 600
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "pudina_rice",
+   "name": "Pudina rice",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "pudina"
+   ],
+   "optional": [
+    "onion",
+    "peas",
+    "coriander_leaves"
+   ],
+   "time": 30,
+   "time_with": {
+    "cooked_rice": 15
+   },
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 340,
+    "carbs_g": 58,
+    "protein_g": 6,
+    "fat_g": 9,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "mango_rice",
+   "name": "Maangai sadham (mango rice)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "raw_mango"
+   ],
+   "optional": [
+    "peanut",
+    "curry_leaves"
+   ],
+   "time": 25,
+   "time_with": {
+    "cooked_rice": 12
+   },
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 350,
+    "carbs_g": 60,
+    "protein_g": 6,
+    "fat_g": 10,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "aviyal",
+   "name": "Aviyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "coconut",
+    "curd"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "drumstick",
+     "raw_banana",
+     "pumpkin",
+     "chow_chow",
+     "potato",
+     "brinjal",
+     "ash_gourd",
+     "yam",
+     "snake_gourd",
+     "broad_beans",
+     "any_veg"
+    ],
+    2
+   ],
+   "optional": [
+    "curry_leaves"
+   ],
+   "time": 35,
+   "cuisine": "kerala",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 14,
+    "protein_g": 4,
+    "fat_g": 12,
+    "fibre_g": 5,
+    "sodium_mg": 300
+   },
+   "diet": "veg"
+  },
+  {
+   "id": "keerai_masiyal",
+   "name": "Keerai masiyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "spinach"
+   ],
+   "optional": [
+    "moong_dal",
+    "garlic",
+    "onion"
+   ],
+   "time": 20,
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 90,
+    "carbs_g": 9,
+    "protein_g": 5,
+    "fat_g": 4,
+    "fibre_g": 4,
+    "sodium_mg": 250
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "paruppu_usili",
+   "name": "Paruppu usili",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "toor_dal",
+    "chana_dal"
+   ],
+   "requires_any": [
+    [
+     "beans",
+     "cabbage",
+     "cluster_beans"
+    ],
+    1
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 40,
+   "wait": "Soak the dals 1-2 hours first",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 20,
+    "protein_g": 10,
+    "fat_g": 8,
+    "fibre_g": 6,
+    "sodium_mg": 350
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "thakkali_thokku",
+   "name": "Thakkali thokku",
+   "role": "accompaniment",
+   "acc_type": "thokku",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "tomato"
+   ],
+   "optional": [
+    "onion",
+    "garlic"
+   ],
+   "time": 30,
+   "serving": "2 tbsp",
+   "nutrition": {
+    "kcal": 60,
+    "carbs_g": 6,
+    "protein_g": 1,
+    "fat_g": 4,
+    "fibre_g": 1,
+    "sodium_mg": 250
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "adai",
+   "name": "Adai",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "toor_dal",
+    "chana_dal"
+   ],
+   "optional": [
+    "onion",
+    "curry_leaves"
+   ],
+   "time": 30,
+   "wait": "Soak rice and dals 3-4 hours first",
+   "sides": [
+    "chutney",
+    "thokku"
+   ],
+   "serving": "2 adais",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 48,
+    "protein_g": 14,
+    "fat_g": 9,
+    "fibre_g": 7,
+    "sodium_mg": 400
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "rava_dosa",
+   "name": "Rava dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rava"
+   ],
+   "optional": [
+    "onion",
+    "rice_flour",
+    "coriander_leaves"
+   ],
+   "time": 25,
+   "sides": [
+    "chutney",
+    "sambar"
+   ],
+   "serving": "2 dosas",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 44,
+    "protein_g": 6,
+    "fat_g": 11,
+    "fibre_g": 2,
+    "sodium_mg": 400
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "appam",
+   "name": "Appam",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter"
+   ],
+   "time": 10,
+   "sides": [
+    "stew",
+    "chutney"
+   ],
+   "cuisine": "kerala",
+   "serving": "3 appams",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 54,
+    "protein_g": 5,
+    "fat_g": 7,
+    "fibre_g": 2,
+    "sodium_mg": 250
+   },
+   "diet": "veg",
+   "optional": [
+    "coconut"
+   ],
+   "needs_have": [
+    "batter"
+   ],
+   "tip": "Thin the batter with coconut milk before pouring."
+  },
+  {
+   "id": "idiyappam",
+   "name": "Idiyappam",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice_flour"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 30,
+   "sides": [
+    "stew",
+    "chutney"
+   ],
+   "serving": "4 pieces",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 56,
+    "protein_g": 4,
+    "fat_g": 1,
+    "fibre_g": 1,
+    "sodium_mg": 50
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "veg_stew",
+   "name": "Vegetable stew",
+   "role": "accompaniment",
+   "acc_type": "stew",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "coconut"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "potato",
+     "peas",
+     "cauliflower",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 30,
+   "cuisine": "kerala",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 160,
+    "carbs_g": 14,
+    "protein_g": 3,
+    "fat_g": 11,
+    "fibre_g": 4,
+    "sodium_mg": 350
+   },
+   "diet": "veg"
+  },
+  {
+   "id": "sweet_pongal",
+   "name": "Sweet pongal (sakkarai pongal)",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "rice",
+    "moong_dal",
+    "jaggery"
+   ],
+   "time": 35,
+   "occasional": true,
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 62,
+    "protein_g": 7,
+    "fat_g": 12,
+    "fibre_g": 2,
+    "sodium_mg": 50
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "fish_curry",
+   "name": "Meen kuzhambu (fish curry)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "fish",
+    "tamarind"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "coconut",
+    "garlic",
+    "fish_for_curry"
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice",
+    "dosa"
+   ],
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 8,
+    "protein_g": 24,
+    "fat_g": 14,
+    "fibre_g": 2,
+    "sodium_mg": 700
+   },
+   "cuisine": "south"
+  },
+  {
+   "id": "mutton_kuzhambu",
+   "name": "Mutton kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "mutton"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "coconut",
+    "garlic",
+    "mutton_curry_cut"
+   ],
+   "time": 60,
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 8,
+    "protein_g": 28,
+    "fat_g": 26,
+    "fibre_g": 2,
+    "sodium_mg": 750
+   },
+   "cuisine": "south"
+  },
+  {
+   "id": "chinna_vengaya_sambar",
+   "name": "Chinna vengaya sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "shallots",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 145,
+    "carbs_g": 21,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 4,
+    "sodium_mg": 520
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "kothavarangai_poriyal",
+   "name": "Kothavarangai poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cluster_beans"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 25,
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 100,
+    "carbs_g": 10,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 300
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "pavakkai_fry",
+   "name": "Pavakkai fry",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "bitter_gourd"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 30,
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 10,
+    "protein_g": 2,
+    "fat_g": 8,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "suraikkai_kootu",
+   "name": "Suraikkai kootu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "bottle_gourd",
+    "moong_dal"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 30,
+   "goes_with": [
+    "rice",
+    "roti"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 18,
+    "protein_g": 7,
+    "fat_g": 5,
+    "fibre_g": 4,
+    "sodium_mg": 350
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "peerkangai_kootu",
+   "name": "Peerkangai kootu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ridge_gourd",
+    "moong_dal"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 30,
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 135,
+    "carbs_g": 17,
+    "protein_g": 7,
+    "fat_g": 5,
+    "fibre_g": 4,
+    "sodium_mg": 350
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "pudalangai_poriyal",
+   "name": "Pudalangai poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "snake_gourd"
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "time": 20,
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 90,
+    "carbs_g": 8,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 3,
+    "sodium_mg": 280
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "avarakkai_poriyal",
+   "name": "Avarakkai poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "broad_beans"
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "time": 25,
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 11,
+    "protein_g": 4,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 300
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "senai_roast",
+   "name": "Senai kizhangu roast",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "yam"
+   ],
+   "time": 35,
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 24,
+    "protein_g": 2,
+    "fat_g": 9,
+    "fibre_g": 5,
+    "sodium_mg": 300
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "seppankizhangu_roast",
+   "name": "Seppankizhangu roast",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "colocasia"
+   ],
+   "time": 35,
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 26,
+    "protein_g": 2,
+    "fat_g": 9,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "mushroom_masala",
+   "name": "Mushroom masala",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "mushroom"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "capsicum"
+   ],
+   "time": 35,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 12,
+    "protein_g": 6,
+    "fat_g": 12,
+    "fibre_g": 3,
+    "sodium_mg": 550
+   },
+   "diet": "veg"
+  },
+  {
+   "id": "paneer_butter_masala",
+   "name": "Paneer butter masala",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "paneer",
+    "tomato"
+   ],
+   "optional": [
+    "butter",
+    "onion",
+    "fresh_cream"
+   ],
+   "time": 40,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 14,
+    "protein_g": 16,
+    "fat_g": 29,
+    "fibre_g": 2,
+    "sodium_mg": 700
+   },
+   "diet": "veg"
+  },
+  {
+   "id": "matar_paneer",
+   "name": "Matar paneer",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "paneer",
+    "peas"
+   ],
+   "optional": [
+    "tomato",
+    "onion"
+   ],
+   "time": 40,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 16,
+    "protein_g": 15,
+    "fat_g": 20,
+    "fibre_g": 4,
+    "sodium_mg": 600
+   },
+   "diet": "veg"
+  },
+  {
+   "id": "paneer_bhurji",
+   "name": "Paneer bhurji",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "paneer",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "capsicum",
+    "peas",
+    "coriander_leaves"
+   ],
+   "time": 20,
+   "diet": "veg",
+   "goes_with": [
+    "roti"
+   ],
+   "cuisine": "north",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 8,
+    "protein_g": 15,
+    "fat_g": 20,
+    "fibre_g": 2,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "keerai_sadham",
+   "name": "Keerai sadham",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "spinach",
+    "toor_dal"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "garlic",
+    "shallots"
+   ],
+   "time": 30,
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 350,
+    "carbs_g": 56,
+    "protein_g": 13,
+    "fat_g": 8,
+    "fibre_g": 7,
+    "sodium_mg": 550
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "keerai_kuzhambu",
+   "name": "Keerai kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "spinach",
+    "toor_dal"
+   ],
+   "optional": [
+    "tamarind",
+    "onion",
+    "garlic",
+    "tomato",
+    "shallots"
+   ],
+   "time": 30,
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 150,
+    "carbs_g": 18,
+    "protein_g": 8,
+    "fat_g": 5,
+    "fibre_g": 6,
+    "sodium_mg": 450
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "sambar_sadham",
+   "name": "Sambar sadham",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "peas",
+     "potato",
+     "drumstick",
+     "brinjal",
+     "capsicum",
+     "pumpkin",
+     "chow_chow",
+     "radish",
+     "broad_beans",
+     "cluster_beans",
+     "ash_gourd",
+     "snake_gourd",
+     "yam",
+     "ladies_finger",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "shallots"
+   ],
+   "time": 40,
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 370,
+    "carbs_g": 58,
+    "protein_g": 13,
+    "fat_g": 10,
+    "fibre_g": 7,
+    "sodium_mg": 680
+   },
+   "diet": "veg",
+   "cuisine": "south"
+  },
+  {
+   "id": "vangi_bath",
+   "name": "Vangi bath (brinjal rice)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "brinjal"
+   ],
+   "optional": [
+    "onion",
+    "peanut",
+    "capsicum",
+    "coconut"
+   ],
+   "time": 30,
+   "time_with": {
+    "cooked_rice": 15
+   },
+   "cuisine": "karnataka",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 360,
+    "carbs_g": 58,
+    "protein_g": 7,
+    "fat_g": 11,
+    "fibre_g": 5,
+    "sodium_mg": 500
+   },
+   "diet": "veg"
+  },
+  {
+   "id": "keema_masala",
+   "name": "Keema masala",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_any": [
+    [
+     "chicken_keema",
+     "mutton_keema"
+    ],
+    1
+   ],
+   "requires_all": [
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "peas",
+    "ginger",
+    "garlic"
+   ],
+   "time": 30,
+   "diet": "nonveg",
+   "goes_with": [
+    "roti",
+    "rice",
+    "dosa"
+   ],
+   "cuisine": "north",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 9,
+    "protein_g": 24,
+    "fat_g": 20,
+    "fibre_g": 3,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "mutton_chukka",
+   "name": "Mutton chukka (pepper fry)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "mutton"
+   ],
+   "optional": [
+    "onion",
+    "pepper",
+    "curry_leaves",
+    "mutton_curry_cut"
+   ],
+   "time": 50,
+   "diet": "nonveg",
+   "cuisine": "chettinad",
+   "serving": "1 serving",
+   "nutrition": {
+    "kcal": 350,
+    "carbs_g": 6,
+    "protein_g": 28,
+    "fat_g": 24,
+    "fibre_g": 1,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "fish_fry",
+   "name": "Meen varuval (fish fry)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "fish"
+   ],
+   "optional": [
+    "fish_for_fry",
+    "curry_leaves",
+    "garlic"
+   ],
+   "time": 25,
+   "diet": "nonveg",
+   "serving": "2 pieces",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 4,
+    "protein_g": 26,
+    "fat_g": 15,
+    "fibre_g": 1,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "prawn_masala",
+   "name": "Eral thokku (prawn masala)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "prawns",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "garlic",
+    "ginger",
+    "curry_leaves",
+    "coconut"
+   ],
+   "time": 30,
+   "diet": "nonveg",
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 250,
+    "carbs_g": 8,
+    "protein_g": 24,
+    "fat_g": 13,
+    "fibre_g": 2,
+    "sodium_mg": 750
+   }
+  },
+  {
+   "id": "prawn_fry",
+   "name": "Eral varuval (prawn fry)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "prawns"
+   ],
+   "optional": [
+    "garlic",
+    "curry_leaves",
+    "onion"
+   ],
+   "time": 20,
+   "diet": "nonveg",
+   "serving": "1 serving",
+   "nutrition": {
+    "kcal": 220,
+    "carbs_g": 5,
+    "protein_g": 22,
+    "fat_g": 12,
+    "fibre_g": 1,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "custom_veg_poriyal",
+   "name": "{veg} poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "any_veg"
+   ],
+   "optional": [
+    "onion",
+    "coconut"
+   ],
+   "time": 25,
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 13,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 320
+   }
+  },
+  {
+   "id": "custom_veg_sambar",
+   "name": "{veg} sambar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "any_veg",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "diet": "veg",
+   "goes_with": [
+    "rice"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 20,
+    "protein_g": 7,
+    "fat_g": 4,
+    "fibre_g": 5,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "custom_veg_kootu",
+   "name": "{veg} kootu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "any_veg",
+    "moong_dal"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 35,
+   "diet": "veg",
+   "goes_with": [
+    "rice",
+    "roti"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 150,
+    "carbs_g": 18,
+    "protein_g": 7,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "custom_protein_masala",
+   "name": "{protein} masala",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "any_veg_protein",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "capsicum",
+    "ginger",
+    "garlic"
+   ],
+   "time": 25,
+   "diet": "veg",
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 10,
+    "protein_g": 18,
+    "fat_g": 16,
+    "fibre_g": 3,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "custom_meat_masala",
+   "name": "{meat} masala",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "any_meat",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "ginger",
+    "garlic",
+    "coconut"
+   ],
+   "time": 40,
+   "diet": "nonveg",
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 8,
+    "protein_g": 28,
+    "fat_g": 19,
+    "fibre_g": 2,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "custom_meat_fry",
+   "name": "{meat} fry",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "any_meat"
+   ],
+   "optional": [
+    "onion",
+    "pepper",
+    "curry_leaves",
+    "garlic"
+   ],
+   "time": 30,
+   "diet": "nonveg",
+   "serving": "1 serving",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 5,
+    "protein_g": 27,
+    "fat_g": 17,
+    "fibre_g": 1,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "white_sauce_pasta",
+   "name": "White sauce pasta (veg-loaded)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pasta",
+    "milk",
+    "butter"
+   ],
+   "requires_any": [
+    [
+     "capsicum",
+     "carrot",
+     "peas",
+     "mushroom",
+     "beans",
+     "spinach",
+     "cauliflower",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "fresh_cream",
+    "cheese",
+    "oregano",
+    "chilli_flakes",
+    "garlic",
+    "maida",
+    "paneer",
+    "any_veg_protein"
+   ],
+   "time": 30,
+   "diet": "veg",
+   "cuisine": "continental",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 430,
+    "carbs_g": 55,
+    "protein_g": 15,
+    "fat_g": 16,
+    "fibre_g": 6,
+    "sodium_mg": 550
+   },
+   "needs_have": [
+    "pasta"
+   ]
+  },
+  {
+   "id": "red_sauce_pasta",
+   "name": "Red sauce pasta (veg-loaded)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pasta",
+    "tomato",
+    "garlic"
+   ],
+   "requires_any": [
+    [
+     "capsicum",
+     "carrot",
+     "peas",
+     "mushroom",
+     "beans",
+     "spinach",
+     "cauliflower",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "onion",
+    "oregano",
+    "chilli_flakes",
+    "cheese",
+    "paneer",
+    "any_veg_protein"
+   ],
+   "time": 25,
+   "diet": "veg",
+   "cuisine": "continental",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 60,
+    "protein_g": 13,
+    "fat_g": 10,
+    "fibre_g": 7,
+    "sodium_mg": 500
+   },
+   "needs_have": [
+    "pasta"
+   ]
+  },
+  {
+   "id": "pink_sauce_pasta",
+   "name": "Pink sauce pasta",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pasta",
+    "tomato",
+    "fresh_cream"
+   ],
+   "requires_any": [
+    [
+     "capsicum",
+     "carrot",
+     "peas",
+     "mushroom",
+     "beans",
+     "spinach",
+     "cauliflower",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "milk",
+    "cheese",
+    "oregano",
+    "chilli_flakes",
+    "garlic",
+    "onion",
+    "paneer"
+   ],
+   "time": 25,
+   "diet": "veg",
+   "cuisine": "continental",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 450,
+    "carbs_g": 56,
+    "protein_g": 14,
+    "fat_g": 19,
+    "fibre_g": 6,
+    "sodium_mg": 550
+   },
+   "needs_have": [
+    "pasta"
+   ]
+  },
+  {
+   "id": "aglio_olio",
+   "name": "Garlic pasta (aglio olio)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pasta",
+    "garlic"
+   ],
+   "requires_any": [
+    [
+     "spinach",
+     "mushroom",
+     "capsicum",
+     "peas",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "chilli_flakes",
+    "oregano",
+    "cheese",
+    "paneer"
+   ],
+   "time": 20,
+   "diet": "veg",
+   "cuisine": "continental",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 400,
+    "carbs_g": 58,
+    "protein_g": 13,
+    "fat_g": 13,
+    "fibre_g": 5,
+    "sodium_mg": 400
+   },
+   "needs_have": [
+    "pasta"
+   ]
+  },
+  {
+   "id": "chicken_pasta",
+   "name": "Chicken pasta (red sauce)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pasta",
+    "chicken",
+    "tomato",
+    "garlic"
+   ],
+   "optional": [
+    "capsicum",
+    "mushroom",
+    "spinach",
+    "onion",
+    "oregano",
+    "chilli_flakes",
+    "cheese",
+    "chicken_boneless"
+   ],
+   "time": 35,
+   "diet": "nonveg",
+   "cuisine": "continental",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 480,
+    "carbs_g": 52,
+    "protein_g": 30,
+    "fat_g": 15,
+    "fibre_g": 5,
+    "sodium_mg": 600
+   },
+   "needs_have": [
+    "pasta"
+   ]
+  },
+  {
+   "id": "veg_fried_rice",
+   "name": "Veg fried rice (veg-loaded)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "soy_sauce"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "cabbage",
+     "capsicum",
+     "peas",
+     "mushroom",
+     "any_veg"
+    ],
+    2
+   ],
+   "optional": [
+    "garlic",
+    "onion",
+    "paneer",
+    "any_veg_protein",
+    "cooked_rice"
+   ],
+   "time_with": {
+    "cooked_rice": 15
+   },
+   "time": 30,
+   "diet": "veg",
+   "cuisine": "indo_chinese",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 420,
+    "carbs_g": 65,
+    "protein_g": 10,
+    "fat_g": 12,
+    "fibre_g": 6,
+    "sodium_mg": 700
+   },
+   "needs_have": [
+    "soy_sauce"
+   ]
+  },
+  {
+   "id": "chicken_fried_rice",
+   "name": "Chicken fried rice",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "chicken",
+    "soy_sauce"
+   ],
+   "optional": [
+    "carrot",
+    "beans",
+    "cabbage",
+    "capsicum",
+    "peas",
+    "garlic",
+    "onion",
+    "cooked_rice",
+    "chicken_boneless"
+   ],
+   "time_with": {
+    "cooked_rice": 20
+   },
+   "time": 35,
+   "diet": "nonveg",
+   "cuisine": "indo_chinese",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 480,
+    "carbs_g": 58,
+    "protein_g": 26,
+    "fat_g": 15,
+    "fibre_g": 4,
+    "sodium_mg": 800
+   },
+   "needs_have": [
+    "soy_sauce"
+   ]
+  },
+  {
+   "id": "veg_hakka_noodles",
+   "name": "Veg hakka noodles (veg-loaded)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "requires_all": [
+    "noodles",
+    "soy_sauce"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "cabbage",
+     "capsicum",
+     "peas",
+     "mushroom",
+     "any_veg"
+    ],
+    2
+   ],
+   "optional": [
+    "garlic",
+    "onion",
+    "paneer",
+    "any_veg_protein",
+    "chilli_flakes"
+   ],
+   "time": 25,
+   "diet": "veg",
+   "cuisine": "indo_chinese",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 420,
+    "carbs_g": 62,
+    "protein_g": 11,
+    "fat_g": 13,
+    "fibre_g": 6,
+    "sodium_mg": 750
+   },
+   "needs_have": [
+    "noodles",
+    "soy_sauce"
+   ]
+  },
+  {
+   "id": "egg_noodles",
+   "name": "Egg hakka noodles",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "requires_all": [
+    "noodles",
+    "egg",
+    "soy_sauce"
+   ],
+   "optional": [
+    "carrot",
+    "cabbage",
+    "capsicum",
+    "beans",
+    "garlic",
+    "onion"
+   ],
+   "time": 25,
+   "diet": "egg",
+   "cuisine": "indo_chinese",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 450,
+    "carbs_g": 55,
+    "protein_g": 18,
+    "fat_g": 16,
+    "fibre_g": 5,
+    "sodium_mg": 750
+   },
+   "needs_have": [
+    "noodles",
+    "soy_sauce"
+   ]
+  },
+  {
+   "id": "grilled_chicken_breast",
+   "name": "Pepper-grilled chicken breast + sautéed veg (high protein)",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken"
+   ],
+   "needs_picked": [
+    "chicken_boneless"
+   ],
+   "optional": [
+    "chicken_boneless",
+    "capsicum",
+    "carrot",
+    "beans",
+    "mushroom",
+    "spinach",
+    "cabbage",
+    "cauliflower",
+    "any_veg",
+    "garlic",
+    "lemon",
+    "curd",
+    "onion"
+   ],
+   "time": 25,
+   "diet": "nonveg",
+   "cuisine": "continental",
+   "serving": "1 breast (150 g) + 1 cup veg",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 10,
+    "protein_g": 42,
+    "fat_g": 13,
+    "fibre_g": 4,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "pumpkin_sambar",
+   "name": "Parangikai sambar (pumpkin)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pumpkin",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 26,
+    "protein_g": 8,
+    "fat_g": 4,
+    "fibre_g": 6,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "capsicum_sambar",
+   "name": "Kudai milagai sambar (capsicum)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "capsicum",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 165,
+    "carbs_g": 24,
+    "protein_g": 8,
+    "fat_g": 4,
+    "fibre_g": 6,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "ash_gourd_sambar",
+   "name": "Poosanikai sambar (ash gourd)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ash_gourd",
+    "toor_dal",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 155,
+    "carbs_g": 23,
+    "protein_g": 8,
+    "fat_g": 4,
+    "fibre_g": 6,
+    "sodium_mg": 520
+   }
+  },
+  {
+   "id": "poricha_kootu",
+   "name": "Poricha kootu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "moong_dal",
+    "pepper"
+   ],
+   "requires_any": [
+    [
+     "beans",
+     "chow_chow",
+     "snake_gourd",
+     "cabbage",
+     "broad_beans",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "coconut",
+    "curry_leaves"
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 22,
+    "protein_g": 9,
+    "fat_g": 5,
+    "fibre_g": 6,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "paruppu_rasam",
+   "name": "Paruppu rasam (dal rasam)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "toor_dal",
+    "tomato",
+    "tamarind",
+    "pepper"
+   ],
+   "optional": [
+    "garlic",
+    "coriander_leaves"
+   ],
+   "time": 30,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 16,
+    "protein_g": 6,
+    "fat_g": 2,
+    "fibre_g": 3,
+    "sodium_mg": 600
+   },
+   "watery": true
+  },
+  {
+   "id": "garlic_rasam",
+   "name": "Poondu rasam (garlic rasam)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "garlic",
+    "tamarind",
+    "pepper",
+    "jeera"
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "needs_picked": [
+    "garlic"
+   ],
+   "time": 25,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 70,
+    "carbs_g": 10,
+    "protein_g": 2,
+    "fat_g": 3,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   },
+   "watery": true
+  },
+  {
+   "id": "milagu_kuzhambu",
+   "name": "Milagu kuzhambu (pepper)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pepper",
+    "tamarind",
+    "urad_dal"
+   ],
+   "optional": [
+    "garlic",
+    "curry_leaves",
+    "shallots"
+   ],
+   "time": 25,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 14,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 3,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "karamani_kuzhambu",
+   "name": "Karamani kuzhambu (black-eyed peas)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "black_eyed_peas",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "brinjal",
+    "drumstick"
+   ],
+   "needs_have": [
+    "black_eyed_peas"
+   ],
+   "time": 45,
+   "wait": "Soak karamani 4 hours first",
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 210,
+    "carbs_g": 30,
+    "protein_g": 11,
+    "fat_g": 5,
+    "fibre_g": 8,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "kollu_rasam",
+   "name": "Kollu rasam (horse gram, ulava charu)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "horse_gram",
+    "tamarind",
+    "pepper"
+   ],
+   "optional": [
+    "tomato",
+    "garlic"
+   ],
+   "needs_have": [
+    "horse_gram"
+   ],
+   "time": 40,
+   "wait": "Soak horse gram overnight",
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 150,
+    "carbs_g": 22,
+    "protein_g": 9,
+    "fat_g": 3,
+    "fibre_g": 6,
+    "sodium_mg": 550
+   },
+   "watery": true
+  },
+  {
+   "id": "mor_kuzhambu_vendakkai",
+   "name": "Vendakkai mor kuzhambu",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "curd",
+    "ladies_finger"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 30,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 150,
+    "carbs_g": 10,
+    "protein_g": 6,
+    "fat_g": 9,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   },
+   "watery": true
+  },
+  {
+   "id": "kovakkai_fry",
+   "name": "Kovakkai fry (ivy gourd)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ivy_gourd"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 10,
+    "protein_g": 2,
+    "fat_g": 8,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "vazhaithandu_poriyal",
+   "name": "Vazhaithandu poriyal (banana stem)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "banana_stem",
+    "moong_dal"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 30,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 15,
+    "protein_g": 4,
+    "fat_g": 4,
+    "fibre_g": 5,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "potato_podimas",
+   "name": "Urulai podimas (potato)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato"
+   ],
+   "optional": [
+    "onion",
+    "coconut",
+    "lemon"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 26,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 3,
+    "sodium_mg": 320
+   }
+  },
+  {
+   "id": "chow_chow_poriyal",
+   "name": "Chow chow poriyal",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chow_chow"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 90,
+    "carbs_g": 9,
+    "protein_g": 2,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "radish_poriyal",
+   "name": "Mullangi poriyal (radish)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "radish"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 85,
+    "carbs_g": 8,
+    "protein_g": 2,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "pumpkin_poriyal",
+   "name": "Parangikai poriyal (pumpkin)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pumpkin"
+   ],
+   "optional": [
+    "coconut"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 100,
+    "carbs_g": 12,
+    "protein_g": 2,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "mushroom_pepper_fry",
+   "name": "Mushroom pepper fry",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "mushroom",
+    "pepper"
+   ],
+   "optional": [
+    "onion",
+    "capsicum"
+   ],
+   "time": 25,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 9,
+    "protein_g": 5,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 380
+   }
+  },
+  {
+   "id": "peas_poriyal",
+   "name": "Pattani poriyal (peas)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "peas"
+   ],
+   "optional": [
+    "carrot",
+    "coconut",
+    "onion"
+   ],
+   "time": 20,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 18,
+    "protein_g": 7,
+    "fat_g": 5,
+    "fibre_g": 6,
+    "sodium_mg": 280
+   }
+  },
+  {
+   "id": "medu_vada",
+   "name": "Medu vada",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "urad_dal"
+   ],
+   "optional": [
+    "onion",
+    "curry_leaves"
+   ],
+   "time": 35,
+   "wait": "Soak urad dal 3-4 hours first",
+   "sides": [
+    "sambar",
+    "chutney"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3 vadas",
+   "nutrition": {
+    "kcal": 290,
+    "carbs_g": 26,
+    "protein_g": 12,
+    "fat_g": 15,
+    "fibre_g": 6,
+    "sodium_mg": 400
+   },
+   "occasional": true
+  },
+  {
+   "id": "lemon_semiya",
+   "name": "Lemon semiya",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "vermicelli",
+    "lemon"
+   ],
+   "optional": [
+    "peanut",
+    "carrot"
+   ],
+   "time": 20,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 290,
+    "carbs_g": 50,
+    "protein_g": 7,
+    "fat_g": 7,
+    "fibre_g": 3,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "oats_upma",
+   "name": "Oats upma",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "oats",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "beans",
+    "peas"
+   ],
+   "needs_have": [
+    "oats"
+   ],
+   "time": 20,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 38,
+    "protein_g": 9,
+    "fat_g": 8,
+    "fibre_g": 6,
+    "sodium_mg": 380
+   }
+  },
+  {
+   "id": "ragi_kanji",
+   "name": "Ragi kanji (porridge)",
+   "role": "one_pot",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "ragi_flour"
+   ],
+   "optional": [
+    "curd",
+    "milk",
+    "onion"
+   ],
+   "needs_have": [
+    "ragi_flour"
+   ],
+   "time": 15,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 glass",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 32,
+    "protein_g": 5,
+    "fat_g": 2,
+    "fibre_g": 4,
+    "sodium_mg": 120
+   }
+  },
+  {
+   "id": "wheat_rava_upma",
+   "name": "Godhumai rava upma (broken wheat)",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "broken_wheat",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "beans",
+    "peas"
+   ],
+   "needs_have": [
+    "broken_wheat"
+   ],
+   "time": 25,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 46,
+    "protein_g": 8,
+    "fat_g": 7,
+    "fibre_g": 7,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "karamani_sundal",
+   "name": "Karamani sundal",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "black_eyed_peas"
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "needs_have": [
+    "black_eyed_peas"
+   ],
+   "time": 25,
+   "wait": "Soak karamani 4 hours first",
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 28,
+    "protein_g": 11,
+    "fat_g": 4,
+    "fibre_g": 8,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "pachai_payaru_sundal",
+   "name": "Pachai payaru sundal (green moong)",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "green_gram"
+   ],
+   "optional": [
+    "coconut",
+    "onion"
+   ],
+   "needs_have": [
+    "green_gram"
+   ],
+   "time": 25,
+   "wait": "Soak whole moong 4 hours first",
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 26,
+    "protein_g": 12,
+    "fat_g": 3,
+    "fibre_g": 8,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "corn_sundal",
+   "name": "Sweet corn sundal",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "corn"
+   ],
+   "optional": [
+    "coconut",
+    "lemon"
+   ],
+   "time": 15,
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 160,
+    "carbs_g": 28,
+    "protein_g": 5,
+    "fat_g": 4,
+    "fibre_g": 4,
+    "sodium_mg": 200
+   }
+  },
+  {
+   "id": "muttai_kuzhambu",
+   "name": "Muttai kuzhambu (egg in tamarind gravy)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg",
+    "tamarind",
+    "sambar_powder"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "shallots"
+   ],
+   "time": 30,
+   "goes_with": [
+    "rice",
+    "dosa"
+   ],
+   "cuisine": "south",
+   "diet": "egg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 220,
+    "carbs_g": 10,
+    "protein_g": 13,
+    "fat_g": 14,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "mutton_biryani",
+   "name": "Mutton biryani",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "mutton"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "curd",
+    "pudina",
+    "mutton_curry_cut"
+   ],
+   "time": 90,
+   "sides": [
+    "raita"
+   ],
+   "occasional": true,
+   "cuisine": "south",
+   "diet": "nonveg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 580,
+    "carbs_g": 62,
+    "protein_g": 28,
+    "fat_g": 24,
+    "fibre_g": 3,
+    "sodium_mg": 900
+   }
+  },
+  {
+   "id": "egg_biryani",
+   "name": "Egg biryani",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "egg"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "curd",
+    "pudina"
+   ],
+   "time": 45,
+   "sides": [
+    "raita"
+   ],
+   "cuisine": "south",
+   "diet": "egg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 480,
+    "carbs_g": 64,
+    "protein_g": 18,
+    "fat_g": 16,
+    "fibre_g": 3,
+    "sodium_mg": 800
+   }
+  },
+  {
+   "id": "mushroom_biryani",
+   "name": "Mushroom biryani",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "mushroom",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "curd",
+    "pudina"
+   ],
+   "time": 45,
+   "sides": [
+    "raita"
+   ],
+   "cuisine": "south",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 410,
+    "carbs_g": 64,
+    "protein_g": 10,
+    "fat_g": 12,
+    "fibre_g": 4,
+    "sodium_mg": 750
+   }
+  },
+  {
+   "id": "mutton_kurma",
+   "name": "Mutton kurma",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "mutton",
+    "coconut"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "mutton_curry_cut"
+   ],
+   "time": 70,
+   "goes_with": [
+    "rice",
+    "roti",
+    "dosa"
+   ],
+   "cuisine": "south",
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 9,
+    "protein_g": 28,
+    "fat_g": 26,
+    "fibre_g": 2,
+    "sodium_mg": 700
+   }
+  },
+  {
+   "id": "chicken_chukka",
+   "name": "Chicken chukka (dry roast)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "onion"
+   ],
+   "optional": [
+    "pepper",
+    "chicken_curry_cut",
+    "chicken_boneless"
+   ],
+   "time_with": {
+    "chicken_boneless": 30
+   },
+   "time": 40,
+   "cuisine": "chettinad",
+   "diet": "nonveg",
+   "serving": "1 serving",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 7,
+    "protein_g": 29,
+    "fat_g": 17,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "cabbage_thoran",
+   "name": "Cabbage thoran",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cabbage",
+    "coconut"
+   ],
+   "time": 20,
+   "cuisine": "kerala",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 9,
+    "protein_g": 2,
+    "fat_g": 8,
+    "fibre_g": 4,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "beans_thoran",
+   "name": "Beans thoran",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "beans",
+    "coconut"
+   ],
+   "optional": [
+    "carrot"
+   ],
+   "time": 25,
+   "cuisine": "kerala",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 115,
+    "carbs_g": 9,
+    "protein_g": 3,
+    "fat_g": 8,
+    "fibre_g": 4,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "olan",
+   "name": "Olan (ash gourd in coconut milk)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ash_gourd",
+    "coconut"
+   ],
+   "optional": [
+    "black_eyed_peas",
+    "pumpkin"
+   ],
+   "time": 35,
+   "cuisine": "kerala",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 10,
+    "protein_g": 4,
+    "fat_g": 9,
+    "fibre_g": 3,
+    "sodium_mg": 200
+   }
+  },
+  {
+   "id": "erissery",
+   "name": "Erissery (pumpkin & beans)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pumpkin",
+    "coconut"
+   ],
+   "optional": [
+    "black_eyed_peas"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "kerala",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 24,
+    "protein_g": 7,
+    "fat_g": 8,
+    "fibre_g": 7,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "pulissery",
+   "name": "Pulissery (Kerala curd curry)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "curd",
+    "coconut"
+   ],
+   "optional": [
+    "cucumber",
+    "ash_gourd",
+    "raw_mango"
+   ],
+   "time": 25,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "kerala",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 9,
+    "protein_g": 5,
+    "fat_g": 9,
+    "fibre_g": 2,
+    "sodium_mg": 400
+   },
+   "watery": true
+  },
+  {
+   "id": "molagootal",
+   "name": "Molagootal (veg & moong in coconut)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "moong_dal",
+    "coconut"
+   ],
+   "requires_any": [
+    [
+     "spinach",
+     "ash_gourd",
+     "cabbage",
+     "snake_gourd",
+     "any_veg"
+    ],
+    1
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "kerala",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 20,
+    "protein_g": 9,
+    "fat_g": 7,
+    "fibre_g": 6,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "kadala_curry",
+   "name": "Kadala curry (black chana)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "kala_chana",
+    "coconut",
+    "onion"
+   ],
+   "needs_have": [
+    "kala_chana"
+   ],
+   "time": 50,
+   "wait": "Soak kala chana overnight",
+   "goes_with": [
+    "rice",
+    "dosa"
+   ],
+   "cuisine": "kerala",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 270,
+    "carbs_g": 32,
+    "protein_g": 12,
+    "fat_g": 10,
+    "fibre_g": 10,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "puttu",
+   "name": "Puttu",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice_flour",
+    "coconut"
+   ],
+   "time": 25,
+   "sides": [
+    "stew",
+    "chutney"
+   ],
+   "cuisine": "kerala",
+   "diet": "veg",
+   "serving": "1 cylinder",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 50,
+    "protein_g": 5,
+    "fat_g": 7,
+    "fibre_g": 4,
+    "sodium_mg": 150
+   }
+  },
+  {
+   "id": "egg_roast",
+   "name": "Egg roast (Kerala style)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "coconut"
+   ],
+   "time": 30,
+   "cuisine": "kerala",
+   "diet": "egg",
+   "serving": "2 eggs",
+   "nutrition": {
+    "kcal": 240,
+    "carbs_g": 10,
+    "protein_g": 14,
+    "fat_g": 16,
+    "fibre_g": 2,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "kerala_fish_curry",
+   "name": "Kerala fish curry (meen curry)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "fish",
+    "coconut"
+   ],
+   "optional": [
+    "tomato",
+    "onion",
+    "fish_for_curry"
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice",
+    "dosa"
+   ],
+   "cuisine": "kerala",
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 7,
+    "protein_g": 24,
+    "fat_g": 17,
+    "fibre_g": 2,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "prawn_coconut_curry",
+   "name": "Chemmeen curry (prawns in coconut)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "prawns",
+    "coconut"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice",
+    "dosa"
+   ],
+   "cuisine": "kerala",
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 270,
+    "carbs_g": 8,
+    "protein_g": 22,
+    "fat_g": 17,
+    "fibre_g": 2,
+    "sodium_mg": 700
+   }
+  },
+  {
+   "id": "dosakaya_pappu",
+   "name": "Dosakaya pappu (cucumber dal)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cucumber",
+    "toor_dal"
+   ],
+   "optional": [
+    "tomato",
+    "onion"
+   ],
+   "time": 35,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "andhra",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 24,
+    "protein_g": 10,
+    "fat_g": 4,
+    "fibre_g": 6,
+    "sodium_mg": 480
+   }
+  },
+  {
+   "id": "palakura_pappu",
+   "name": "Palakura pappu (spinach dal)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "spinach",
+    "toor_dal",
+    "garlic"
+   ],
+   "optional": [
+    "tomato",
+    "onion"
+   ],
+   "time": 30,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "andhra",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 175,
+    "carbs_g": 23,
+    "protein_g": 11,
+    "fat_g": 5,
+    "fibre_g": 7,
+    "sodium_mg": 480
+   }
+  },
+  {
+   "id": "gutti_vankaya",
+   "name": "Gutti vankaya (stuffed brinjal curry)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal",
+    "peanut",
+    "onion"
+   ],
+   "optional": [
+    "coconut",
+    "tomato"
+   ],
+   "time": 45,
+   "goes_with": [
+    "rice",
+    "roti"
+   ],
+   "cuisine": "andhra",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 240,
+    "carbs_g": 14,
+    "protein_g": 7,
+    "fat_g": 18,
+    "fibre_g": 6,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "fish_pulusu",
+   "name": "Chepala pulusu (Andhra fish curry)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "fish",
+    "tamarind",
+    "onion"
+   ],
+   "optional": [
+    "tomato",
+    "fish_for_curry"
+   ],
+   "time": 40,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "andhra",
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 10,
+    "protein_g": 24,
+    "fat_g": 13,
+    "fibre_g": 2,
+    "sodium_mg": 700
+   }
+  },
+  {
+   "id": "pesarattu",
+   "name": "Pesarattu (green moong dosa)",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "green_gram"
+   ],
+   "optional": [
+    "ginger",
+    "onion"
+   ],
+   "needs_have": [
+    "green_gram"
+   ],
+   "time": 25,
+   "wait": "Soak whole moong 4-6 hours first",
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "andhra",
+   "diet": "veg",
+   "serving": "2 pesarattu",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 38,
+    "protein_g": 15,
+    "fat_g": 7,
+    "fibre_g": 9,
+    "sodium_mg": 380
+   }
+  },
+  {
+   "id": "punugulu",
+   "name": "Punugulu (batter fritters)",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "batter",
+    "onion"
+   ],
+   "time": 15,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "andhra",
+   "diet": "veg",
+   "serving": "8 pieces",
+   "nutrition": {
+    "kcal": 290,
+    "carbs_g": 34,
+    "protein_g": 6,
+    "fat_g": 15,
+    "fibre_g": 2,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "veg_biryani",
+   "name": "Vegetable biryani",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "onion"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "peas",
+     "potato",
+     "cauliflower",
+     "mushroom",
+     "paneer",
+     "any_veg"
+    ],
+    2
+   ],
+   "optional": [
+    "tomato",
+    "curd",
+    "pudina"
+   ],
+   "time": 50,
+   "sides": [
+    "raita"
+   ],
+   "cuisine": "andhra",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 420,
+    "carbs_g": 64,
+    "protein_g": 9,
+    "fat_g": 14,
+    "fibre_g": 5,
+    "sodium_mg": 750
+   }
+  },
+  {
+   "id": "mysore_rasam",
+   "name": "Mysore rasam",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "toor_dal",
+    "tomato",
+    "tamarind",
+    "coconut"
+   ],
+   "time": 30,
+   "goes_with": [
+    "rice"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 16,
+    "protein_g": 6,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 550
+   },
+   "watery": true
+  },
+  {
+   "id": "rava_idli",
+   "name": "Rava idli",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rava",
+    "curd"
+   ],
+   "optional": [
+    "carrot"
+   ],
+   "time": 30,
+   "sides": [
+    "chutney",
+    "sambar"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "3 idlis",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 42,
+    "protein_g": 9,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "ragi_dosa",
+   "name": "Ragi dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "ragi_flour"
+   ],
+   "optional": [
+    "onion",
+    "rava",
+    "rice_flour"
+   ],
+   "needs_have": [
+    "ragi_flour"
+   ],
+   "time": 20,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "3 dosas",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 44,
+    "protein_g": 6,
+    "fat_g": 6,
+    "fibre_g": 7,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "set_dosa",
+   "name": "Set dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "batter"
+   ],
+   "time": 8,
+   "sides": [
+    "chutney",
+    "sambar"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "3 set dosas",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 54,
+    "protein_g": 8,
+    "fat_g": 6,
+    "fibre_g": 2,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "neer_dosa",
+   "name": "Neer dosa",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice_flour",
+    "coconut"
+   ],
+   "time": 25,
+   "sides": [
+    "chutney",
+    "stew"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "3 dosas",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 48,
+    "protein_g": 4,
+    "fat_g": 6,
+    "fibre_g": 2,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "akki_roti",
+   "name": "Akki roti",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice_flour",
+    "onion"
+   ],
+   "optional": [
+    "carrot",
+    "coconut",
+    "coriander_leaves"
+   ],
+   "time": 30,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "2 rotis",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 52,
+    "protein_g": 5,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "ragi_mudde",
+   "name": "Ragi mudde",
+   "role": "tiffin",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ragi_flour"
+   ],
+   "needs_have": [
+    "ragi_flour"
+   ],
+   "time": 20,
+   "sides": [
+    "sambar"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "1 ball",
+   "nutrition": {
+    "kcal": 250,
+    "carbs_g": 52,
+    "protein_g": 5,
+    "fat_g": 1,
+    "fibre_g": 8,
+    "sodium_mg": 50
+   }
+  },
+  {
+   "id": "tomato_bath",
+   "name": "Tomato bath (tomato rava)",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "rava",
+    "tomato",
+    "onion"
+   ],
+   "optional": [
+    "peas",
+    "carrot"
+   ],
+   "time": 25,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 310,
+    "carbs_g": 48,
+    "protein_g": 7,
+    "fat_g": 10,
+    "fibre_g": 3,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "maddur_vada",
+   "name": "Maddur vada",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "rava",
+    "rice_flour",
+    "onion"
+   ],
+   "time": 30,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "karnataka",
+   "diet": "veg",
+   "serving": "3 vadas",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 40,
+    "protein_g": 6,
+    "fat_g": 16,
+    "fibre_g": 2,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "rajma",
+   "name": "Rajma masala",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rajma",
+    "onion",
+    "tomato"
+   ],
+   "optional": [
+    "ginger",
+    "garlic"
+   ],
+   "needs_have": [
+    "rajma"
+   ],
+   "time": 50,
+   "wait": "Soak rajma overnight",
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 36,
+    "protein_g": 13,
+    "fat_g": 7,
+    "fibre_g": 11,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "dal_makhani",
+   "name": "Dal makhani",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rajma",
+    "urad_dal",
+    "butter",
+    "tomato"
+   ],
+   "optional": [
+    "fresh_cream"
+   ],
+   "needs_have": [
+    "rajma"
+   ],
+   "time": 70,
+   "wait": "Soak dal and rajma overnight",
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "occasional": true,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 320,
+    "carbs_g": 30,
+    "protein_g": 13,
+    "fat_g": 17,
+    "fibre_g": 9,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "moong_dal_tadka",
+   "name": "Moong dal tadka",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "moong_dal",
+    "tomato",
+    "jeera"
+   ],
+   "optional": [
+    "onion",
+    "garlic"
+   ],
+   "time": 25,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 22,
+    "protein_g": 10,
+    "fat_g": 5,
+    "fibre_g": 5,
+    "sodium_mg": 480
+   }
+  },
+  {
+   "id": "masoor_dal",
+   "name": "Masoor dal",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "masoor_dal",
+    "onion",
+    "tomato"
+   ],
+   "optional": [
+    "garlic"
+   ],
+   "needs_have": [
+    "masoor_dal"
+   ],
+   "time": 25,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 24,
+    "protein_g": 11,
+    "fat_g": 5,
+    "fibre_g": 6,
+    "sodium_mg": 480
+   }
+  },
+  {
+   "id": "dal_palak",
+   "name": "Dal palak",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "toor_dal",
+    "spinach"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "garlic"
+   ],
+   "time": 30,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 185,
+    "carbs_g": 24,
+    "protein_g": 11,
+    "fat_g": 5,
+    "fibre_g": 8,
+    "sodium_mg": 480
+   }
+  },
+  {
+   "id": "lauki_chana_dal",
+   "name": "Lauki chana dal",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "bottle_gourd",
+    "chana_dal"
+   ],
+   "optional": [
+    "tomato",
+    "onion"
+   ],
+   "time": 35,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 26,
+    "protein_g": 10,
+    "fat_g": 5,
+    "fibre_g": 7,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "kadhi_pakora",
+   "name": "Kadhi pakora",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "curd",
+    "besan"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 40,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 230,
+    "carbs_g": 18,
+    "protein_g": 8,
+    "fat_g": 14,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   },
+   "watery": true
+  },
+  {
+   "id": "kala_chana_curry",
+   "name": "Kala chana curry",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "kala_chana",
+    "onion",
+    "tomato"
+   ],
+   "needs_have": [
+    "kala_chana"
+   ],
+   "time": 45,
+   "wait": "Soak kala chana overnight",
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 250,
+    "carbs_g": 34,
+    "protein_g": 12,
+    "fat_g": 7,
+    "fibre_g": 10,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "lobia_masala",
+   "name": "Lobia masala (black-eyed peas)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "black_eyed_peas",
+    "onion",
+    "tomato"
+   ],
+   "needs_have": [
+    "black_eyed_peas"
+   ],
+   "time": 40,
+   "wait": "Soak lobia 4 hours first",
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 230,
+    "carbs_g": 32,
+    "protein_g": 12,
+    "fat_g": 6,
+    "fibre_g": 9,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "sabut_moong",
+   "name": "Sabut moong dal (whole green moong)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "green_gram",
+    "onion",
+    "tomato"
+   ],
+   "needs_have": [
+    "green_gram"
+   ],
+   "time": 40,
+   "wait": "Soak whole moong 4 hours first",
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 220,
+    "carbs_g": 30,
+    "protein_g": 13,
+    "fat_g": 5,
+    "fibre_g": 9,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "soya_chunks_curry",
+   "name": "Soya chunks curry",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "soya_chunks",
+    "onion",
+    "tomato"
+   ],
+   "optional": [
+    "peas",
+    "potato"
+   ],
+   "needs_have": [
+    "soya_chunks"
+   ],
+   "time": 30,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 240,
+    "carbs_g": 18,
+    "protein_g": 22,
+    "fat_g": 9,
+    "fibre_g": 7,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "aloo_matar",
+   "name": "Aloo matar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "peas",
+    "tomato"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 35,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 230,
+    "carbs_g": 30,
+    "protein_g": 6,
+    "fat_g": 10,
+    "fibre_g": 6,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "dum_aloo",
+   "name": "Dum aloo",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "curd",
+    "onion"
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "time": 40,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 30,
+    "protein_g": 5,
+    "fat_g": 14,
+    "fibre_g": 4,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "mix_veg_curry",
+   "name": "Mixed vegetable curry",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "onion",
+    "tomato"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "peas",
+     "potato",
+     "cauliflower",
+     "capsicum",
+     "cabbage",
+     "any_veg"
+    ],
+    2
+   ],
+   "time": 35,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 20,
+    "protein_g": 5,
+    "fat_g": 10,
+    "fibre_g": 6,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "palak_paneer",
+   "name": "Palak paneer",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "paneer",
+    "spinach"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "garlic",
+    "fresh_cream"
+   ],
+   "time": 35,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 12,
+    "protein_g": 17,
+    "fat_g": 24,
+    "fibre_g": 5,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "kadai_paneer",
+   "name": "Kadai paneer",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "paneer",
+    "capsicum",
+    "onion",
+    "tomato"
+   ],
+   "time": 35,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 350,
+    "carbs_g": 14,
+    "protein_g": 17,
+    "fat_g": 25,
+    "fibre_g": 4,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "mushroom_matar",
+   "name": "Mushroom matar",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "mushroom",
+    "peas",
+    "onion",
+    "tomato"
+   ],
+   "time": 30,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 18,
+    "protein_g": 8,
+    "fat_g": 10,
+    "fibre_g": 6,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "egg_masala",
+   "name": "Anda masala (egg curry, North style)",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "egg",
+    "onion",
+    "tomato"
+   ],
+   "time": 30,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "egg",
+   "serving": "2 eggs",
+   "nutrition": {
+    "kcal": 250,
+    "carbs_g": 10,
+    "protein_g": 14,
+    "fat_g": 17,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "kadai_chicken",
+   "name": "Kadai chicken",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "capsicum",
+    "onion",
+    "tomato"
+   ],
+   "optional": [
+    "chicken_curry_cut",
+    "chicken_boneless"
+   ],
+   "time_with": {
+    "chicken_boneless": 30
+   },
+   "time": 40,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "cuisine": "north",
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 340,
+    "carbs_g": 10,
+    "protein_g": 30,
+    "fat_g": 20,
+    "fibre_g": 3,
+    "sodium_mg": 700
+   }
+  },
+  {
+   "id": "mutton_rogan_josh",
+   "name": "Mutton rogan josh",
+   "role": "gravy",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "mutton",
+    "curd"
+   ],
+   "optional": [
+    "onion",
+    "mutton_curry_cut"
+   ],
+   "time": 80,
+   "goes_with": [
+    "roti",
+    "rice"
+   ],
+   "occasional": true,
+   "cuisine": "north",
+   "diet": "nonveg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 400,
+    "carbs_g": 8,
+    "protein_g": 30,
+    "fat_g": 28,
+    "fibre_g": 2,
+    "sodium_mg": 700
+   }
+  },
+  {
+   "id": "mix_veg_sabzi",
+   "name": "Mixed vegetable sabzi (dry)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "peas",
+     "potato",
+     "cauliflower",
+     "capsicum",
+     "cabbage",
+     "any_veg"
+    ],
+    2
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 30,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 13,
+    "protein_g": 3,
+    "fat_g": 6,
+    "fibre_g": 5,
+    "sodium_mg": 320
+   }
+  },
+  {
+   "id": "aloo_gobi",
+   "name": "Aloo gobi",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "cauliflower"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 30,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 20,
+    "protein_g": 4,
+    "fat_g": 9,
+    "fibre_g": 5,
+    "sodium_mg": 380
+   }
+  },
+  {
+   "id": "jeera_aloo",
+   "name": "Jeera aloo",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "jeera"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 190,
+    "carbs_g": 27,
+    "protein_g": 3,
+    "fat_g": 8,
+    "fibre_g": 3,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "bhindi_masala",
+   "name": "Bhindi masala",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ladies_finger",
+    "onion"
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "time": 30,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 12,
+    "protein_g": 3,
+    "fat_g": 9,
+    "fibre_g": 5,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "aloo_methi",
+   "name": "Aloo methi",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "methi"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 22,
+    "protein_g": 4,
+    "fat_g": 8,
+    "fibre_g": 5,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "aloo_capsicum",
+   "name": "Aloo shimla mirch",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "capsicum"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 165,
+    "carbs_g": 21,
+    "protein_g": 3,
+    "fat_g": 8,
+    "fibre_g": 4,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "aloo_baingan",
+   "name": "Aloo baingan",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "potato",
+    "brinjal"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 30,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 160,
+    "carbs_g": 20,
+    "protein_g": 3,
+    "fat_g": 8,
+    "fibre_g": 5,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "cabbage_matar",
+   "name": "Patta gobhi matar",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "cabbage",
+    "peas"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 14,
+    "protein_g": 5,
+    "fat_g": 5,
+    "fibre_g": 5,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "gajar_matar",
+   "name": "Gajar matar",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "carrot",
+    "peas"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 16,
+    "protein_g": 5,
+    "fat_g": 5,
+    "fibre_g": 6,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "baingan_bharta",
+   "name": "Baingan bharta",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "brinjal",
+    "onion",
+    "tomato"
+   ],
+   "optional": [
+    "garlic",
+    "peas"
+   ],
+   "time": 35,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 140,
+    "carbs_g": 14,
+    "protein_g": 3,
+    "fat_g": 8,
+    "fibre_g": 6,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "kaddu_sabzi",
+   "name": "Kaddu ki sabzi (pumpkin)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "pumpkin"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 120,
+    "carbs_g": 17,
+    "protein_g": 2,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "turai_sabzi",
+   "name": "Turai ki sabzi (ridge gourd)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "ridge_gourd"
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 90,
+    "carbs_g": 9,
+    "protein_g": 2,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "lauki_sabzi",
+   "name": "Lauki ki sabzi (bottle gourd)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "bottle_gourd"
+   ],
+   "optional": [
+    "tomato"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 85,
+    "carbs_g": 9,
+    "protein_g": 2,
+    "fat_g": 5,
+    "fibre_g": 3,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "methi_sabzi",
+   "name": "Methi bhaji",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "methi"
+   ],
+   "optional": [
+    "onion",
+    "garlic"
+   ],
+   "time": 20,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 110,
+    "carbs_g": 9,
+    "protein_g": 4,
+    "fat_g": 7,
+    "fibre_g": 5,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "corn_palak",
+   "name": "Corn palak",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "corn",
+    "spinach"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 25,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3/4 cup",
+   "nutrition": {
+    "kcal": 160,
+    "carbs_g": 20,
+    "protein_g": 6,
+    "fat_g": 7,
+    "fibre_g": 5,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "paneer_tikka",
+   "name": "Paneer tikka (tawa)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "paneer",
+    "curd"
+   ],
+   "optional": [
+    "capsicum",
+    "onion"
+   ],
+   "time": 30,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "6 pieces",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 8,
+    "protein_g": 18,
+    "fat_g": 22,
+    "fibre_g": 2,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "chicken_tikka",
+   "name": "Chicken tikka (tawa / air fryer)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "curd"
+   ],
+   "optional": [
+    "chicken_boneless",
+    "capsicum",
+    "onion",
+    "lemon"
+   ],
+   "time_with": {
+    "chicken_boneless": 30
+   },
+   "time": 40,
+   "cuisine": "north",
+   "diet": "nonveg",
+   "serving": "1 serving",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 5,
+    "protein_g": 34,
+    "fat_g": 13,
+    "fibre_g": 1,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "amritsari_fish",
+   "name": "Amritsari fish fry",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "fish",
+    "besan"
+   ],
+   "optional": [
+    "lemon",
+    "fish_for_fry"
+   ],
+   "time": 30,
+   "cuisine": "north",
+   "diet": "nonveg",
+   "serving": "1 serving",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 12,
+    "protein_g": 26,
+    "fat_g": 16,
+    "fibre_g": 2,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "cucumber_raita",
+   "name": "Cucumber raita",
+   "role": "accompaniment",
+   "meals": [
+    "bf",
+    "lunch",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "curd",
+    "cucumber"
+   ],
+   "time": 10,
+   "acc_type": "raita",
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1/2 cup",
+   "nutrition": {
+    "kcal": 70,
+    "carbs_g": 6,
+    "protein_g": 4,
+    "fat_g": 3,
+    "fibre_g": 1,
+    "sodium_mg": 150
+   }
+  },
+  {
+   "id": "gobi_paratha",
+   "name": "Gobi paratha",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "cauliflower",
+    "atta"
+   ],
+   "time": 45,
+   "sides": [
+    "raita",
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 parathas",
+   "nutrition": {
+    "kcal": 440,
+    "carbs_g": 58,
+    "protein_g": 11,
+    "fat_g": 18,
+    "fibre_g": 8,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "paneer_paratha",
+   "name": "Paneer paratha",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "paneer",
+    "atta"
+   ],
+   "time": 40,
+   "sides": [
+    "raita",
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 parathas",
+   "nutrition": {
+    "kcal": 520,
+    "carbs_g": 52,
+    "protein_g": 20,
+    "fat_g": 26,
+    "fibre_g": 7,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "mooli_paratha",
+   "name": "Mooli paratha",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "radish",
+    "atta"
+   ],
+   "time": 45,
+   "sides": [
+    "raita",
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 parathas",
+   "nutrition": {
+    "kcal": 420,
+    "carbs_g": 56,
+    "protein_g": 10,
+    "fat_g": 17,
+    "fibre_g": 8,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "palak_paratha",
+   "name": "Palak paratha",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "spinach",
+    "atta"
+   ],
+   "time": 35,
+   "sides": [
+    "raita",
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 parathas",
+   "nutrition": {
+    "kcal": 400,
+    "carbs_g": 54,
+    "protein_g": 11,
+    "fat_g": 15,
+    "fibre_g": 9,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "methi_thepla",
+   "name": "Methi thepla",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "methi",
+    "atta"
+   ],
+   "optional": [
+    "curd",
+    "besan"
+   ],
+   "time": 35,
+   "sides": [
+    "raita",
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3 theplas",
+   "nutrition": {
+    "kcal": 390,
+    "carbs_g": 52,
+    "protein_g": 11,
+    "fat_g": 15,
+    "fibre_g": 9,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "puri_bhaji",
+   "name": "Puri bhaji",
+   "role": "tiffin",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "atta",
+    "potato"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 45,
+   "occasional": true,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3 puris + bhaji",
+   "nutrition": {
+    "kcal": 520,
+    "carbs_g": 64,
+    "protein_g": 10,
+    "fat_g": 25,
+    "fibre_g": 6,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "chole_bhature",
+   "name": "Chole bhature",
+   "role": "tiffin",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chickpeas",
+    "maida",
+    "curd"
+   ],
+   "time": 60,
+   "wait": "Soak chickpeas overnight",
+   "occasional": true,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 bhature + chole",
+   "nutrition": {
+    "kcal": 720,
+    "carbs_g": 86,
+    "protein_g": 20,
+    "fat_g": 34,
+    "fibre_g": 13,
+    "sodium_mg": 900
+   }
+  },
+  {
+   "id": "pav_bhaji",
+   "name": "Pav bhaji",
+   "role": "tiffin",
+   "meals": [
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "bread",
+    "potato",
+    "butter"
+   ],
+   "requires_any": [
+    [
+     "peas",
+     "cauliflower",
+     "capsicum",
+     "carrot",
+     "tomato"
+    ],
+    2
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 45,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 pav + bhaji",
+   "nutrition": {
+    "kcal": 520,
+    "carbs_g": 70,
+    "protein_g": 12,
+    "fat_g": 22,
+    "fibre_g": 9,
+    "sodium_mg": 900
+   }
+  },
+  {
+   "id": "moong_dal_chilla",
+   "name": "Moong dal chilla",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "moong_dal"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "paneer"
+   ],
+   "time": 25,
+   "wait": "Soak moong dal 2 hours first",
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 chillas",
+   "nutrition": {
+    "kcal": 260,
+    "carbs_g": 34,
+    "protein_g": 15,
+    "fat_g": 7,
+    "fibre_g": 6,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "oats_chilla",
+   "name": "Oats chilla",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack",
+    "dinner"
+   ],
+   "requires_all": [
+    "oats",
+    "besan"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "carrot"
+   ],
+   "needs_have": [
+    "oats"
+   ],
+   "time": 20,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 chillas",
+   "nutrition": {
+    "kcal": 270,
+    "carbs_g": 34,
+    "protein_g": 12,
+    "fat_g": 9,
+    "fibre_g": 6,
+    "sodium_mg": 400
+   }
+  },
+  {
+   "id": "dhokla",
+   "name": "Khaman dhokla",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "besan",
+    "lemon"
+   ],
+   "time": 35,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "4 pieces",
+   "nutrition": {
+    "kcal": 230,
+    "carbs_g": 30,
+    "protein_g": 10,
+    "fat_g": 7,
+    "fibre_g": 4,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "vada_pav",
+   "name": "Vada pav",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "bread",
+    "potato",
+    "besan"
+   ],
+   "time": 40,
+   "sides": [
+    "chutney"
+   ],
+   "occasional": true,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "2 vada pav",
+   "nutrition": {
+    "kcal": 480,
+    "carbs_g": 66,
+    "protein_g": 11,
+    "fat_g": 19,
+    "fibre_g": 5,
+    "sodium_mg": 800
+   }
+  },
+  {
+   "id": "aloo_tikki",
+   "name": "Aloo tikki",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "potato"
+   ],
+   "optional": [
+    "peas",
+    "bread"
+   ],
+   "time": 30,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3 tikkis",
+   "nutrition": {
+    "kcal": 250,
+    "carbs_g": 34,
+    "protein_g": 5,
+    "fat_g": 10,
+    "fibre_g": 4,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "bread_pakora",
+   "name": "Bread pakora",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "bread",
+    "besan"
+   ],
+   "optional": [
+    "potato"
+   ],
+   "time": 25,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "3 pieces",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 44,
+    "protein_g": 10,
+    "fat_g": 18,
+    "fibre_g": 4,
+    "sodium_mg": 650
+   }
+  },
+  {
+   "id": "paneer_pakora",
+   "name": "Paneer pakora",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "paneer",
+    "besan"
+   ],
+   "time": 25,
+   "sides": [
+    "chutney"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "6 pieces",
+   "nutrition": {
+    "kcal": 360,
+    "carbs_g": 18,
+    "protein_g": 17,
+    "fat_g": 25,
+    "fibre_g": 3,
+    "sodium_mg": 500
+   }
+  },
+  {
+   "id": "corn_chaat",
+   "name": "Corn chaat",
+   "role": "tiffin",
+   "meals": [
+    "snack"
+   ],
+   "requires_all": [
+    "corn"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "lemon",
+    "cucumber"
+   ],
+   "time": 15,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 180,
+    "carbs_g": 30,
+    "protein_g": 5,
+    "fat_g": 5,
+    "fibre_g": 4,
+    "sodium_mg": 300
+   }
+  },
+  {
+   "id": "sprouts_chaat",
+   "name": "Moong sprouts chaat",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "green_gram"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "cucumber",
+    "lemon"
+   ],
+   "needs_have": [
+    "green_gram"
+   ],
+   "time": 15,
+   "wait": "Sprout moong 1 day ahead",
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 cup",
+   "nutrition": {
+    "kcal": 170,
+    "carbs_g": 26,
+    "protein_g": 12,
+    "fat_g": 2,
+    "fibre_g": 8,
+    "sodium_mg": 250
+   }
+  },
+  {
+   "id": "sabudana_khichdi",
+   "name": "Sabudana khichdi",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "sabudana",
+    "peanut"
+   ],
+   "optional": [
+    "potato",
+    "lemon"
+   ],
+   "needs_have": [
+    "sabudana"
+   ],
+   "time": 25,
+   "wait": "Soak sabudana 4-6 hours first",
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 380,
+    "carbs_g": 62,
+    "protein_g": 6,
+    "fat_g": 13,
+    "fibre_g": 2,
+    "sodium_mg": 350
+   }
+  },
+  {
+   "id": "veg_dalia",
+   "name": "Vegetable dalia",
+   "role": "one_pot",
+   "meals": [
+    "bf",
+    "dinner"
+   ],
+   "requires_all": [
+    "broken_wheat"
+   ],
+   "optional": [
+    "carrot",
+    "peas",
+    "beans",
+    "onion",
+    "tomato",
+    "moong_dal"
+   ],
+   "needs_have": [
+    "broken_wheat"
+   ],
+   "time": 30,
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 290,
+    "carbs_g": 50,
+    "protein_g": 10,
+    "fat_g": 6,
+    "fibre_g": 9,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "masala_khichdi",
+   "name": "Masala khichdi",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "moong_dal"
+   ],
+   "requires_any": [
+    [
+     "carrot",
+     "beans",
+     "peas",
+     "potato",
+     "cauliflower",
+     "capsicum",
+     "cabbage",
+     "any_veg"
+    ],
+    1
+   ],
+   "optional": [
+    "onion",
+    "tomato"
+   ],
+   "time": 35,
+   "sides": [
+    "raita"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 360,
+    "carbs_g": 58,
+    "protein_g": 13,
+    "fat_g": 8,
+    "fibre_g": 7,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "matar_pulao",
+   "name": "Matar pulao",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "peas"
+   ],
+   "optional": [
+    "onion"
+   ],
+   "time": 35,
+   "sides": [
+    "raita"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 360,
+    "carbs_g": 62,
+    "protein_g": 9,
+    "fat_g": 8,
+    "fibre_g": 5,
+    "sodium_mg": 450
+   }
+  },
+  {
+   "id": "soya_pulao",
+   "name": "Soya chunks pulao",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rice",
+    "soya_chunks"
+   ],
+   "optional": [
+    "onion",
+    "peas",
+    "carrot"
+   ],
+   "needs_have": [
+    "soya_chunks"
+   ],
+   "time": 40,
+   "sides": [
+    "raita"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1.5 cups",
+   "nutrition": {
+    "kcal": 400,
+    "carbs_g": 58,
+    "protein_g": 20,
+    "fat_g": 9,
+    "fibre_g": 6,
+    "sodium_mg": 550
+   }
+  },
+  {
+   "id": "rajma_chawal",
+   "name": "Rajma chawal",
+   "role": "one_pot",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "rajma",
+    "rice",
+    "onion",
+    "tomato"
+   ],
+   "needs_have": [
+    "rajma"
+   ],
+   "time": 55,
+   "wait": "Soak rajma overnight",
+   "sides": [
+    "raita"
+   ],
+   "cuisine": "north",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 480,
+    "carbs_g": 80,
+    "protein_g": 18,
+    "fat_g": 9,
+    "fibre_g": 13,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "oats_porridge",
+   "name": "Oats porridge",
+   "role": "one_pot",
+   "meals": [
+    "bf"
+   ],
+   "requires_all": [
+    "oats",
+    "milk"
+   ],
+   "needs_have": [
+    "oats"
+   ],
+   "time": 10,
+   "cuisine": "continental",
+   "diet": "veg",
+   "serving": "1 bowl",
+   "nutrition": {
+    "kcal": 240,
+    "carbs_g": 34,
+    "protein_g": 10,
+    "fat_g": 7,
+    "fibre_g": 5,
+    "sodium_mg": 120
+   }
+  },
+  {
+   "id": "gobi_manchurian",
+   "name": "Gobi manchurian (dry)",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "requires_all": [
+    "cauliflower",
+    "maida",
+    "soy_sauce"
+   ],
+   "optional": [
+    "capsicum",
+    "onion",
+    "garlic"
+   ],
+   "time": 35,
+   "cuisine": "indo_chinese",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 280,
+    "carbs_g": 30,
+    "protein_g": 5,
+    "fat_g": 15,
+    "fibre_g": 4,
+    "sodium_mg": 900
+   }
+  },
+  {
+   "id": "chilli_paneer",
+   "name": "Chilli paneer",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "paneer",
+    "capsicum",
+    "soy_sauce"
+   ],
+   "optional": [
+    "onion",
+    "garlic"
+   ],
+   "time": 25,
+   "cuisine": "indo_chinese",
+   "diet": "veg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 340,
+    "carbs_g": 14,
+    "protein_g": 17,
+    "fat_g": 24,
+    "fibre_g": 3,
+    "sodium_mg": 850
+   }
+  },
+  {
+   "id": "chilli_chicken",
+   "name": "Chilli chicken",
+   "role": "side",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "requires_all": [
+    "chicken",
+    "soy_sauce",
+    "capsicum"
+   ],
+   "optional": [
+    "chicken_boneless",
+    "onion",
+    "garlic"
+   ],
+   "time_with": {
+    "chicken_boneless": 25
+   },
+   "time": 35,
+   "cuisine": "indo_chinese",
+   "diet": "nonveg",
+   "serving": "1 plate",
+   "nutrition": {
+    "kcal": 330,
+    "carbs_g": 14,
+    "protein_g": 28,
+    "fat_g": 18,
+    "fibre_g": 2,
+    "sodium_mg": 950
+   }
+  },
+  {
+   "id": "sweet_corn_soup",
+   "name": "Sweet corn soup",
+   "role": "soup",
+   "meals": [
+    "dinner"
+   ],
+   "requires_all": [
+    "corn"
+   ],
+   "optional": [
+    "carrot",
+    "beans",
+    "cabbage"
+   ],
+   "time": 25,
+   "cuisine": "indo_chinese",
+   "diet": "veg",
+   "serving": "1 bowl",
+   "nutrition": {
+    "kcal": 130,
+    "carbs_g": 22,
+    "protein_g": 4,
+    "fat_g": 3,
+    "fibre_g": 3,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "egg_sandwich",
+   "name": "Egg sandwich",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "egg",
+    "bread"
+   ],
+   "optional": [
+    "onion",
+    "tomato",
+    "cucumber"
+   ],
+   "time": 15,
+   "cuisine": "continental",
+   "diet": "egg",
+   "serving": "2 sandwiches",
+   "nutrition": {
+    "kcal": 340,
+    "carbs_g": 30,
+    "protein_g": 18,
+    "fat_g": 16,
+    "fibre_g": 3,
+    "sodium_mg": 600
+   }
+  },
+  {
+   "id": "french_toast",
+   "name": "French toast",
+   "role": "tiffin",
+   "meals": [
+    "bf",
+    "snack"
+   ],
+   "requires_all": [
+    "bread",
+    "egg",
+    "milk"
+   ],
+   "time": 15,
+   "cuisine": "continental",
+   "diet": "egg",
+   "serving": "2 slices",
+   "nutrition": {
+    "kcal": 300,
+    "carbs_g": 32,
+    "protein_g": 13,
+    "fat_g": 13,
+    "fibre_g": 2,
+    "sodium_mg": 450
+   }
+  }
+ ]
+}
