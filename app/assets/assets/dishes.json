@@ -3950,7 +3950,6 @@
      "raw_banana",
      "pumpkin",
      "chow_chow",
-     "potato",
      "brinjal",
      "ash_gourd",
      "yam",
@@ -3958,7 +3957,7 @@
      "broad_beans",
      "any_veg"
     ],
-    2
+    3
    ],
    "optional": [
     "curry_leaves"
